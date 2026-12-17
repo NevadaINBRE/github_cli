@@ -1,0 +1,1271 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://nevadainbre.github.io/github_cli/2026-12/vim-primer/">
+      
+      
+        <link rel="prev" href="../installation/">
+      
+      
+        <link rel="next" href="../config-and-ssh/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../images/university-logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.4">
+    
+    
+      
+        <title>Vim Quick Primer - Nevada Bioinformatics Center - Git & GitHub Workshop</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/custom.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#vim-quick-primer" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Nevada Bioinformatics Center - Git &amp; GitHub Workshop" class="md-header__button md-logo" aria-label="Nevada Bioinformatics Center - Git & GitHub Workshop" data-md-component="logo">
+      
+  <img src="../images/university-logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Nevada Bioinformatics Center - Git & GitHub Workshop
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Vim Quick Primer
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/NevadaINBRE/github_cli" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    NevadaINBRE/github_cli
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Nevada Bioinformatics Center - Git &amp; GitHub Workshop" class="md-nav__button md-logo" aria-label="Nevada Bioinformatics Center - Git & GitHub Workshop" data-md-component="logo">
+      
+  <img src="../images/university-logo.svg" alt="logo">
+
+    </a>
+    Nevada Bioinformatics Center - Git & GitHub Workshop
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/NevadaINBRE/github_cli" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    NevadaINBRE/github_cli
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Welcome
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../prerequisites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prerequisites
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vim Quick Primer
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vim Quick Primer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#why-learn-vim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why Learn Vim?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-the-1-concept-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. The #1 Concept: Modes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-hands-on-create-and-save-your-first-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Hands-On: Create and Save Your First File
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-essential-editing-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Essential Editing Commands
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Essential Editing Commands">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#moving-around" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Moving Around
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deleting-copying-pasting-undoing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deleting, Copying, Pasting &amp; Undoing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adding-a-new-line" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding a New Line
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#searching-inside-a-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Searching Inside a File
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#saving-vs-abandoning-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Saving vs. Abandoning Changes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-power-tips-for-writing-scripts-in-vim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Power Tips for Writing Scripts in Vim
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Power Tips for Writing Scripts in Vim">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#autocompleting-long-words-variable-names-ctrl-n" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Autocompleting Long Words &amp; Variable Names (Ctrl + n)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#commenting-out-a-block-of-code-visual-block-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commenting Out a Block of Code (Visual Block Mode)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-vim-quick-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Vim Quick Reference
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../config-and-ssh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git Configuration & SSH Keys
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../init-and-clone/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Initializing & Cloning Repositories
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tracking-changes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tracking Changes & Syncing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../branches-and-history/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Branches & Commit History
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cheat-sheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git Reference & Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wrapup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workshop Wrap-up
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#why-learn-vim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why Learn Vim?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-the-1-concept-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. The #1 Concept: Modes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-hands-on-create-and-save-your-first-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Hands-On: Create and Save Your First File
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-essential-editing-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Essential Editing Commands
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Essential Editing Commands">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#moving-around" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Moving Around
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deleting-copying-pasting-undoing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deleting, Copying, Pasting &amp; Undoing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adding-a-new-line" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding a New Line
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#searching-inside-a-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Searching Inside a File
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#saving-vs-abandoning-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Saving vs. Abandoning Changes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-power-tips-for-writing-scripts-in-vim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Power Tips for Writing Scripts in Vim
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Power Tips for Writing Scripts in Vim">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#autocompleting-long-words-variable-names-ctrl-n" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Autocompleting Long Words &amp; Variable Names (Ctrl + n)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#commenting-out-a-block-of-code-visual-block-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commenting Out a Block of Code (Visual Block Mode)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-vim-quick-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Vim Quick Reference
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="vim-quick-primer">Vim Quick Primer</h1>
+<p>Before we configure Git and start editing scripts, commit messages, and merge conflicts, let's take 15 minutes to learn the essentials of <strong>Vim</strong>.</p>
+<h2 id="why-learn-vim">Why Learn Vim?</h2>
+<ul>
+<li><strong>Everywhere you go:</strong> Vim is pre-installed on virtually every macOS laptop, Linux workstation, Docker container, and university HPC cluster.</li>
+<li><strong>Git's native editor:</strong> Whenever Git opens an editor for a multi-line commit message or a merge commit, Vim is the universal default.</li>
+<li><strong>Fast over SSH:</strong> Unlike graphical editors, Vim runs instantaneously inside any remote terminal connection.</li>
+</ul>
+<p>Vim has a reputation for feeling strange for the first five minutes, mostly because people don't know about <strong>modes</strong>. Once you understand modes, you only need about ten commands to be completely comfortable!</p>
+<hr />
+<h2 id="1-the-1-concept-modes">1. The #1 Concept: Modes</h2>
+<p>Unlike Microsoft Word or Notepad, Vim does <strong>not</strong> immediately insert letters when you press keys. Instead, it operates in <strong>modes</strong>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>                        press  i  (or a, o)
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>   ┌──────────────────┐ ────────────────────▶ ┌──────────────────┐
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>   │   NORMAL MODE    │                       │   INSERT MODE    │
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>   │  (default mode)  │ ◀──────────────────── │ (type text here) │
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>   │  navigate, dd, u │      press  Esc       │                  │
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>   └──────────────────┘                       └──────────────────┘
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>            │  ▲
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>   type  :  │  │  press  Enter  (or Esc)
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>            ▼  │
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>   ┌──────────────────┐
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>   │ COMMAND-LINE MODE│
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>   │  :w  :q  :wq :q! │
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>   └──────────────────┘
+</code></pre></div>
+<ol>
+<li><strong>Normal Mode</strong> <em>(where you always start)</em>: Keys act as <strong>commands</strong> (moving around, deleting lines, undoing). <strong>Whenever you feel lost, press <code>Esc</code> twice</strong>, as it always brings you safely back to Normal Mode.</li>
+<li><strong>Insert Mode</strong>: Behaves like a regular text editor. You will see <code>-- INSERT --</code> at the bottom-left corner of the terminal. Press <code>i</code> to enter Insert Mode, and <code>Esc</code> when you are done typing.</li>
+<li><strong>Command-Line Mode</strong>: Used to save, quit, or run commands. From Normal Mode, type <code>:</code> followed by a command and press <strong>Enter</strong> (for example, <code>:wq</code> to write and quit).</li>
+</ol>
+<hr />
+<h2 id="2-hands-on-create-and-save-your-first-file">2. Hands-On: Create and Save Your First File</h2>
+<p>Let's practice on a throwaway file in your home directory so you can experiment freely.</p>
+<p>Open a new file named <code>vim_practice.txt</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>vim<span class="w"> </span>~/vim_practice.txt
+</code></pre></div>
+<p>Your screen will show empty lines marked with <code>~</code> down the left edge. Follow these steps carefully:</p>
+<ol>
+<li><strong>Enter Insert Mode:</strong> Press <strong><code>i</code></strong>. Confirm <code>-- INSERT --</code> appears at the bottom left.</li>
+<li><strong>Type a few lines of text:</strong>
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>RNA-seq Workshop Checklist:
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>1. Check raw FASTQ quality
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>2. Trim adapters
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>3. Delete this accidental line
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>4. Align reads to reference genome
+</code></pre></div></li>
+<li><strong>Return to Normal Mode:</strong> Press <strong><code>Esc</code></strong>. Notice <code>-- INSERT --</code> disappears.</li>
+<li><strong>Save and quit:</strong> Type <strong><code>:wq</code></strong> and press <strong>Enter</strong> (<code>w</code> = write/save, <code>q</code> = quit).</li>
+</ol>
+<p>Verify your file was saved back in your terminal:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>cat<span class="w"> </span>~/vim_practice.txt
+</code></pre></div>
+<p>Congratulations! You just defeated the oldest rite of passage in Linux: opening, editing, saving, and exiting Vim.</p>
+<hr />
+<h2 id="3-essential-editing-commands">3. Essential Editing Commands</h2>
+<p>Now let's reopen the file to practice the handful of Normal Mode commands you will use constantly with Git:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>vim<span class="w"> </span>~/vim_practice.txt
+</code></pre></div>
+<p>Try each of these in <strong>Normal Mode</strong> (make sure <code>-- INSERT --</code> is <em>not</em> visible):</p>
+<h3 id="moving-around">Moving Around</h3>
+<ul>
+<li>Use your <strong>arrow keys</strong> (or <code>h</code> left, <code>j</code> down, <code>k</code> up, <code>l</code> right) to move the cursor.</li>
+<li>Press <strong><code>gg</code></strong> to jump to the very <strong>top</strong> of the file.</li>
+<li>Press <strong><code>G</code></strong> <em>(Shift + g)</em> to jump to the very <strong>bottom</strong> of the file.</li>
+</ul>
+<h3 id="deleting-copying-pasting-undoing">Deleting, Copying, Pasting &amp; Undoing</h3>
+<p>In Vim, copying is called <strong>yanking</strong> (<code>y</code>) and pasting is called <strong>putting</strong> (<code>p</code>).</p>
+<ol>
+<li><strong>Delete (cut) a line:</strong> Move your cursor down onto <code>3. Delete this accidental line</code> and press <strong><code>dd</code></strong> (press <code>d</code> twice quickly). The entire line vanishes! <em>(This is especially handy later when cleaning up Git merge conflict markers.)</em></li>
+<li><strong>Undo and redo:</strong> Press <strong><code>u</code></strong> to undo that deletion and bring the line back, then press <strong><code>Ctrl + r</code></strong> to redo the deletion.</li>
+<li><strong>Copy and paste a line:</strong> Move your cursor onto <code>2. Trim adapters</code>, press <strong><code>yy</code></strong> to yank (copy) the entire line, then press <strong><code>p</code></strong> to paste it on the line directly below (<code>P</code> pastes above the cursor).</li>
+<li><strong>Copy multiple lines:</strong> Prefix <code>yy</code> with a number to copy several lines at once. For example, move to line 1 and press <strong><code>2yy</code></strong>, then jump to the bottom with <strong><code>G</code></strong> and press <strong><code>p</code></strong> to paste both lines!</li>
+<li><strong>Move a line (cut &amp; paste):</strong> Remember that <code>dd</code> cuts the deleted line into Vim's clipboard register. Pressing <code>dd</code> on one line, moving elsewhere, and pressing <code>p</code> cleanly moves that line.</li>
+</ol>
+<p>Clean up any extra test copies you pasted using <strong><code>dd</code></strong> or <strong><code>u</code></strong> so your checklist looks tidy again.</p>
+<h3 id="adding-a-new-line">Adding a New Line</h3>
+<ol>
+<li>Move your cursor to the bottom line (<code>4. Align reads to reference genome</code>).</li>
+<li>Press <strong><code>o</code></strong> <em>(lowercase o)</em>. Vim automatically opens a brand-new blank line below your cursor and switches straight into <strong>Insert Mode</strong>!</li>
+<li>Type <code>4. Summarize alignment statistics</code> (or fix the numbering on the line above by navigating to it, pressing <code>x</code> to delete a single character, then <code>i</code> to type).</li>
+<li>Press <strong><code>Esc</code></strong> to return to Normal Mode.</li>
+</ol>
+<h3 id="searching-inside-a-file">Searching Inside a File</h3>
+<ol>
+<li>From Normal Mode, type <strong><code>/FASTQ</code></strong> and press <strong>Enter</strong>. Vim jumps straight to the word <code>FASTQ</code>.</li>
+<li>Press <strong><code>n</code></strong> to jump to the next match (if there are multiple).</li>
+</ol>
+<h3 id="saving-vs-abandoning-changes">Saving vs. Abandoning Changes</h3>
+<ul>
+<li>To <strong>save and exit</strong>, type <strong><code>:wq</code></strong> and press <strong>Enter</strong>.</li>
+<li>What if you accidentally deleted half a script and just want to escape without saving anything? Press <strong><code>Esc</code></strong>, type <strong><code>:q!</code></strong> (the <code>!</code> forces Vim to quit without saving), and press <strong>Enter</strong>.</li>
+</ul>
+<p>Go ahead and save your edits now with <strong><code>:wq</code></strong>.</p>
+<hr />
+<h2 id="4-power-tips-for-writing-scripts-in-vim">4. Power Tips for Writing Scripts in Vim</h2>
+<p>Now let's practice two Vim shortcuts that save researchers tons of time (and prevent frustrating typos) when editing Bash, Python, or R scripts.</p>
+<p>Create a small practice script called <code>~/vim_practice.sh</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>cat<span class="w"> </span><span class="s">&lt;&lt; &#39;EOF&#39; &gt; ~/vim_practice.sh</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="s">#!/usr/bin/env bash</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="s">minimum_read_depth_threshold=20</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="s">sample_expression_matrix=&quot;data/counts.csv&quot;</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="s">echo &quot;Checking samples...&quot;</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="s">echo &quot;Running experimental normalization...&quot;</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="s">echo &quot;Generating temporary QC plot...&quot;</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="s">echo &quot;Cleaning up intermediate files...&quot;</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="s">EOF</span>
+</code></pre></div>
+<p>Open it in Vim:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>vim<span class="w"> </span>~/vim_practice.sh
+</code></pre></div>
+<h3 id="autocompleting-long-words-variable-names-ctrl-n">Autocompleting Long Words &amp; Variable Names (<code>Ctrl + n</code>)</h3>
+<p>Typing long, descriptive variable names like <code>minimum_read_depth_threshold</code> or <code>sample_expression_matrix</code> over and over is tedious and error-prone. Vim has built-in word completion that scans your file automatically!</p>
+<ol>
+<li>Press <strong><code>G</code></strong> to jump to the last line, then press <strong><code>o</code></strong> to open a new blank line below in <strong>Insert Mode</strong>.</li>
+<li>Type <code>echo "Threshold: $min</code> and <strong>stop there</strong>.</li>
+<li>Press <strong><code>Ctrl + n</code></strong> (next match). Vim immediately completes <code>$minimum_read_depth_threshold</code> for you!</li>
+<li>Finish the line by typing <code>"</code> and pressing <strong>Enter</strong>.</li>
+<li>Now type <code>echo "Matrix: $sam</code> and press <strong><code>Ctrl + n</code></strong> to autocomplete <code>$sample_expression_matrix</code>, then close the quote <code>"</code>.</li>
+<li>Press <strong><code>Esc</code></strong> to return to Normal Mode.</li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">Multiple Completion Matches</p>
+<p>If several words in your file start with the same letters, Vim displays a small popup menu. Keep pressing <strong><code>Ctrl + n</code></strong> to cycle forward through matches or <strong><code>Ctrl + p</code></strong> to cycle backward, then simply keep typing once the right word is highlighted.</p>
+</div>
+<h3 id="commenting-out-a-block-of-code-visual-block-mode">Commenting Out a Block of Code (Visual Block Mode)</h3>
+<p>When debugging a pipeline, you often want to temporarily comment out 3 to 10 lines of code at once without typing <code>#</code> on every line manually. Vim's <strong>Visual Block Mode (<code>Ctrl + v</code>)</strong> lets you edit a vertical column across multiple lines simultaneously.</p>
+<p>Let's comment out the three middle <code>echo</code> lines (<code>Running experimental normalization...</code>, <code>Generating temporary QC plot...</code>, and <code>Cleaning up intermediate files...</code>):</p>
+<ol>
+<li>In <strong>Normal Mode</strong>, move your cursor onto the first letter <code>e</code> of <code>echo "Running experimental normalization..."</code>.</li>
+<li>Press <strong><code>Ctrl + v</code></strong> to enter <strong>Visual Block Mode</strong> (<code>-- VISUAL BLOCK --</code> appears at the bottom left).</li>
+<li>Press <strong><code>j</code></strong> twice (or the Down arrow twice) to highlight the <code>e</code> column across all three lines.</li>
+<li>Press <strong><code>I</code></strong> <em>(uppercase Shift + i)</em> to insert at the start of every selected line.</li>
+<li>Type <strong><code>#</code></strong> (a hash symbol followed by a space). Note that it appears on only the top line while you type, which is completely normal!</li>
+<li>Press <strong><code>Esc</code></strong> (wait a split second or press <code>Esc</code> twice). Instantly, <code>#</code> appears at the beginning of all three lines:</li>
+</ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Checking samples...&quot;</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="c1"># echo &quot;Running experimental normalization...&quot;</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="c1"># echo &quot;Generating temporary QC plot...&quot;</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="c1"># echo &quot;Cleaning up intermediate files...&quot;</span>
+</code></pre></div>
+<details class="tip">
+<summary>How to Uncomment a Block of Code</summary>
+<p>Removing comments from a block uses the exact same Visual Block trick in reverse:</p>
+<ol>
+<li>Move your cursor to the <code>#</code> on the first commented line.</li>
+<li>Press <strong><code>Ctrl + v</code></strong> to enter Visual Block Mode.</li>
+<li>Press <strong><code>j</code></strong> twice to highlight down all three <code>#</code> characters, then press <strong><code>l</code></strong> (or Right arrow) once to also highlight the space after <code>#</code>.</li>
+<li>Press <strong><code>x</code></strong> (or <strong><code>d</code></strong>) to delete <code>#</code> from all three lines at once!</li>
+</ol>
+</details>
+<p>Save and quit with <strong><code>:wq</code></strong>, then inspect your finished script with <code>cat ~/vim_practice.sh</code>.</p>
+<hr />
+<h2 id="5-vim-quick-reference">5. Vim Quick Reference</h2>
+<p>You only need these commands for the rest of this workshop:</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Key / Command</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Normal → Insert</td>
+<td><code>i</code></td>
+<td>Enter Insert Mode before cursor</td>
+</tr>
+<tr>
+<td>Normal → Insert</td>
+<td><code>o</code></td>
+<td>Open a new line below and enter Insert Mode</td>
+</tr>
+<tr>
+<td>Insert</td>
+<td><code>Ctrl + n</code> / <code>Ctrl + p</code></td>
+<td>Autocomplete word/variable name (next / previous match)</td>
+</tr>
+<tr>
+<td>Insert → Normal</td>
+<td><code>Esc</code></td>
+<td>Exit Insert Mode and return to Normal Mode</td>
+</tr>
+<tr>
+<td>Normal</td>
+<td>Arrow keys or <code>h j k l</code></td>
+<td>Move cursor left, down, up, right</td>
+</tr>
+<tr>
+<td>Normal</td>
+<td><code>gg</code> / <code>G</code></td>
+<td>Jump to top / bottom of file</td>
+</tr>
+<tr>
+<td>Normal</td>
+<td><code>x</code></td>
+<td>Delete single character under cursor</td>
+</tr>
+<tr>
+<td>Normal</td>
+<td><code>dd</code></td>
+<td>Delete (cut) entire current line</td>
+</tr>
+<tr>
+<td>Normal</td>
+<td><code>yy</code> / <code>3yy</code></td>
+<td>Copy (yank) current line / copy 3 lines</td>
+</tr>
+<tr>
+<td>Normal</td>
+<td><code>p</code> / <code>P</code></td>
+<td>Paste (put) copied or cut line(s) below / above cursor</td>
+</tr>
+<tr>
+<td>Normal</td>
+<td><code>u</code> / <code>Ctrl + r</code></td>
+<td>Undo / Redo last change</td>
+</tr>
+<tr>
+<td>Normal</td>
+<td><code>/pattern</code> + <code>Enter</code></td>
+<td>Search forward for <code>pattern</code> (<code>n</code> for next match)</td>
+</tr>
+<tr>
+<td>Visual Block</td>
+<td><code>Ctrl + v</code> → <code>j</code> → <code>I</code> → <code>#</code> → <code>Esc</code></td>
+<td>Comment out a selected block of lines</td>
+</tr>
+<tr>
+<td>Visual Block</td>
+<td><code>Ctrl + v</code> → <code>j</code> → <code>l</code> → <code>x</code></td>
+<td>Uncomment a selected block of lines</td>
+</tr>
+<tr>
+<td>Command-Line</td>
+<td><code>:w</code></td>
+<td>Save (write) file without quitting</td>
+</tr>
+<tr>
+<td>Command-Line</td>
+<td><code>:q</code></td>
+<td>Quit (only works if no unsaved changes)</td>
+</tr>
+<tr>
+<td>Command-Line</td>
+<td><code>:wq</code></td>
+<td>Save and quit</td>
+</tr>
+<tr>
+<td>Command-Line</td>
+<td><code>:q!</code></td>
+<td>Quit immediately and <strong>discard</strong> unsaved changes</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Want More Practice Later?</p>
+<p>Your terminal already includes an interactive 20-minute Vim training lesson built right in! Anytime after the workshop, just run <code>vimtutor</code> in your terminal to practice at your own pace.</p>
+</div>
+<p>Now that you can comfortably edit files in Vim, let's configure Git and set up SSH authentication in <a href="../config-and-ssh/">Git Configuration &amp; SSH Keys</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../installation/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Software Installation">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Software Installation
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../config-and-ssh/" class="md-footer__link md-footer__link--next" aria-label="Next: Git Configuration &amp; SSH Keys">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Git Configuration & SSH Keys
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 University of Nevada, Reno
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.copy", "content.code.annotate", "navigation.top", "navigation.footer"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

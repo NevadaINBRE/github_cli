@@ -1,0 +1,1149 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://nevadainbre.github.io/github_cli/2026-12/tracking-changes/">
+      
+      
+        <link rel="prev" href="../init-and-clone/">
+      
+      
+        <link rel="next" href="../branches-and-history/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../images/university-logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.4">
+    
+    
+      
+        <title>Tracking Changes & Syncing - Nevada Bioinformatics Center - Git & GitHub Workshop</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/custom.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#tracking-changes-syncing" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Nevada Bioinformatics Center - Git &amp; GitHub Workshop" class="md-header__button md-logo" aria-label="Nevada Bioinformatics Center - Git & GitHub Workshop" data-md-component="logo">
+      
+  <img src="../images/university-logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Nevada Bioinformatics Center - Git & GitHub Workshop
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Tracking Changes & Syncing
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/NevadaINBRE/github_cli" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    NevadaINBRE/github_cli
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Nevada Bioinformatics Center - Git &amp; GitHub Workshop" class="md-nav__button md-logo" aria-label="Nevada Bioinformatics Center - Git & GitHub Workshop" data-md-component="logo">
+      
+  <img src="../images/university-logo.svg" alt="logo">
+
+    </a>
+    Nevada Bioinformatics Center - Git & GitHub Workshop
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/NevadaINBRE/github_cli" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    NevadaINBRE/github_cli
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Welcome
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../prerequisites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prerequisites
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vim-primer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vim Quick Primer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../config-and-ssh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git Configuration & SSH Keys
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../init-and-clone/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Initializing & Cloning Repositories
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tracking Changes & Syncing
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tracking Changes & Syncing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-the-git-mental-model-four-areas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. The Git Mental Model: Four Areas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-checking-status-testing-gitignore" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Checking Status &amp; Testing .gitignore
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-staging-git-add-and-committing-git-commit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Staging (git add) and Committing (git commit)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-pushing-your-first-commit-to-github-git-push" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Pushing Your First Commit to GitHub (git push)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-a-real-research-edit-cycle-diff-add-commit-push" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. A Real Research Edit Cycle (diff, add, commit, push)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. A Real Research Edit Cycle (diff, add, commit, push)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-1-create-sample-metadata-and-a-qc-script" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: Create Sample Metadata and a QC Script
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2-stage-commit-and-push" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: Stage, Commit, and Push
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-3-modifying-a-tracked-file-inspecting-git-diff" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: Modifying a Tracked File &amp; Inspecting git diff
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-pulling-changes-from-github-git-pull" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Pulling Changes from GitHub (git pull)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../branches-and-history/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Branches & Commit History
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cheat-sheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git Reference & Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wrapup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workshop Wrap-up
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-the-git-mental-model-four-areas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. The Git Mental Model: Four Areas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-checking-status-testing-gitignore" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Checking Status &amp; Testing .gitignore
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-staging-git-add-and-committing-git-commit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Staging (git add) and Committing (git commit)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-pushing-your-first-commit-to-github-git-push" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Pushing Your First Commit to GitHub (git push)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-a-real-research-edit-cycle-diff-add-commit-push" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. A Real Research Edit Cycle (diff, add, commit, push)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. A Real Research Edit Cycle (diff, add, commit, push)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-1-create-sample-metadata-and-a-qc-script" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: Create Sample Metadata and a QC Script
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2-stage-commit-and-push" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: Stage, Commit, and Push
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-3-modifying-a-tracked-file-inspecting-git-diff" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: Modifying a Tracked File &amp; Inspecting git diff
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-pulling-changes-from-github-git-pull" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Pulling Changes from GitHub (git pull)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="tracking-changes-syncing">Tracking Changes &amp; Syncing</h1>
+<p>Now that our <code>~/rnaseq_qc_project</code> repository is initialized and linked to GitHub, let's master the five essential Git commands you will use every single day:</p>
+<ul>
+<li><strong><code>git status</code></strong> – Check what has changed in your project.</li>
+<li><strong><code>git add</code></strong> – Stage specific changes for your next snapshot.</li>
+<li><strong><code>git commit</code></strong> – Permanently record that snapshot in your local history.</li>
+<li><strong><code>git push</code></strong> – Upload your local commits to GitHub.</li>
+<li><strong><code>git pull</code></strong> – Download and integrate new commits from GitHub.</li>
+</ul>
+<hr />
+<h2 id="1-the-git-mental-model-four-areas">1. The Git Mental Model: Four Areas</h2>
+<p>The most common point of confusion for new Git users is understanding <em>why</em> saving a change takes two commands (<code>git add</code> followed by <code>git commit</code>) instead of one.</p>
+<p>Think of it like preparing figures and samples for a publication or packing a box to mail:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>  Working Directory          Staging Area (Index)         Local Repository             Remote (GitHub)
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>  ┌──────────────────┐       ┌──────────────────┐        ┌──────────────────┐         ┌──────────────────┐
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>  │  Files you edit  │       │  Changes queued  │        │  Committed       │         │  Shared backup   │
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>  │  on disk         │──add─▶│  for the next    │─commit▶│  snapshots in    │──push──▶│  on github.com   │
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>  │                  │       │  commit          │        │  .git/ history   │◀──pull──│                  │
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>  └──────────────────┘       └──────────────────┘        └──────────────────┘         └──────────────────┘
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>          ▲                           ▲
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>          └─────── git status ────────┘
+</code></pre></div>
+<ul>
+<li><strong>Working Directory:</strong> Your normal files on disk. Edit freely here!</li>
+<li><strong>Staging Area:</strong> A holding zone where you carefully pick <em>which</em> modified files belong together in the next commit. This lets you edit three different scripts but commit each logical change cleanly on its own.</li>
+<li><strong>Local Repository (<code>.git/</code>):</strong> Your permanent, timestamped history of commits stored safely on your computer.</li>
+<li><strong>Remote Repository (GitHub):</strong> Your cloud copy of the repository for backup, HPC syncing, and collaboration.</li>
+</ul>
+<hr />
+<h2 id="2-checking-status-testing-gitignore">2. Checking Status &amp; Testing <code>.gitignore</code></h2>
+<p>Make sure you are inside your project directory:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">cd</span><span class="w"> </span>~/rnaseq_qc_project
+</code></pre></div>
+<p>First, let's verify that our <code>.gitignore</code> file works as expected. Create a dummy raw sequencing file inside <code>data/</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;@read1_dummy_sequence&quot;</span><span class="w"> </span>&gt;<span class="w"> </span>data/sample_01.fastq.gz
+</code></pre></div>
+<p>Now run <code>git status</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>git<span class="w"> </span>status
+</code></pre></div>
+<p>You should see output like this:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>On branch main
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>No commits yet
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>Untracked files:
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>  (use &quot;git add &lt;file&gt;...&quot; to include in what will be committed)
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>        .gitignore
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>        README.md
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>nothing added to commit but untracked files present (use &quot;git add&quot; to track)
+</code></pre></div>
+<p>Notice two important things:</p>
+<ol>
+<li><code>README.md</code> and <code>.gitignore</code> appear under <strong>Untracked files</strong> (Git sees them, but hasn't recorded them yet).</li>
+<li><code>data/sample_01.fastq.gz</code> is <strong>completely invisible</strong> to Git because <code>.gitignore</code> matched <code>*.fastq.gz</code>! Your raw data stays safely on disk without ever polluting your repository.</li>
+</ol>
+<hr />
+<h2 id="3-staging-git-add-and-committing-git-commit">3. Staging (<code>git add</code>) and Committing (<code>git commit</code>)</h2>
+<p>Let's stage both <code>.gitignore</code> and <code>README.md</code> so they are ready for our first snapshot:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>git<span class="w"> </span>add<span class="w"> </span>.gitignore<span class="w"> </span>README.md
+</code></pre></div>
+<p>Check <code>git status</code> again:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>git<span class="w"> </span>status
+</code></pre></div>
+<p>Now the files turn green under <strong>Changes to be committed</strong>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>Changes to be committed:
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>  (use &quot;git rm --cached &lt;file&gt;...&quot; to unstage)
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>        new file:   .gitignore
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>        new file:   README.md
+</code></pre></div>
+<p>Now record your first snapshot with <code>git commit</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;Initialize RNA-seq QC project with README and .gitignore&quot;</span><span class="w"> </span><span class="c1"># (1)!</span>
+</code></pre></div>
+<ol>
+<li>The <code>-m</code> flag lets you pass a concise commit message inline. If you omit <code>-m</code>, Git opens your configured editor (<code>vim</code>) so you can write a longer multi-line message (press <code>i</code> to type, <code>Esc</code>, then <code>:wq</code> to save and commit).</li>
+</ol>
+<p>Run <code>git status</code> once more:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>git<span class="w"> </span>status
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>On branch main
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>nothing to commit, working tree clean
+</code></pre></div>
+<p>"Working tree clean" means every tracked file matches your latest saved commit.</p>
+<div class="admonition tip">
+<p class="admonition-title">Writing Good Research Commit Messages</p>
+<p>Six months from now, your commit log is your lab notebook. Write short, specific messages in the imperative tense describing <em>what</em> changed and <em>why</em>:</p>
+<table>
+<thead>
+<tr>
+<th>Avoid (Too Vague)</th>
+<th>Prefer (Clear &amp; Scientific)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"update"</code></td>
+<td><code>"Filter out samples with fewer than 10M reads"</code></td>
+</tr>
+<tr>
+<td><code>"fixed bug"</code></td>
+<td><code>"Fix off-by-one header skip when counting samples"</code></td>
+</tr>
+<tr>
+<td><code>"stuff"</code></td>
+<td><code>"Add biological replicate metadata for Cohort B"</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr />
+<h2 id="4-pushing-your-first-commit-to-github-git-push">4. Pushing Your First Commit to GitHub (<code>git push</code>)</h2>
+<p>Your first commit currently exists only on your local machine. Let's upload it to GitHub:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>main<span class="w"> </span><span class="c1"># (1)!</span>
+</code></pre></div>
+<ol>
+<li><strong><code>-u</code></strong> (<code>--set-upstream</code>) links your local <code>main</code> branch to <code>origin/main</code> on GitHub. You only need <code>-u origin main</code> the <strong>first time</strong> you push a new branch. From now on, simply running <code>git push</code> or <code>git pull</code> will know where to sync!</li>
+</ol>
+<p>Refresh your <code>rnaseq_qc_project</code> repository page in your web browser on GitHub. You will see your <code>README.md</code> nicely rendered and your <code>.gitignore</code> file live on GitHub!</p>
+<hr />
+<h2 id="5-a-real-research-edit-cycle-diff-add-commit-push">5. A Real Research Edit Cycle (<code>diff</code>, <code>add</code>, <code>commit</code>, <code>push</code>)</h2>
+<p>Now let's add realistic research files to our project: a small sample metadata CSV and a bash QC script that checks sequencing depth across samples.</p>
+<h3 id="step-1-create-sample-metadata-and-a-qc-script">Step 1: Create Sample Metadata and a QC Script</h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>cat<span class="w"> </span><span class="s">&lt;&lt; &#39;EOF&#39; &gt; data/sample_metadata.csv</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="s">sample_id,condition,replicate,millions_of_reads</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="s">S1,control,1,32.4</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="s">S2,control,2,28.9</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="s">S3,treated,1,35.1</span>
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="s">S4,treated,2,9.2</span>
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="s">EOF</span>
+</code></pre></div>
+<p>Now write a small script in <code>scripts/qc_summary.sh</code> to count samples and summarize read depth:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>cat<span class="w"> </span><span class="s">&lt;&lt; &#39;EOF&#39; &gt; scripts/qc_summary.sh</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="s">#!/usr/bin/env bash</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="s"># Summarize sample count and total reads from sample_metadata.csv</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="s">METADATA=&quot;data/sample_metadata.csv&quot;</span>
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="s">TOTAL_SAMPLES=$(tail -n +2 &quot;$METADATA&quot; | wc -l)</span>
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>
+<a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="s">echo &quot;=== RNA-seq Sample QC Summary ===&quot;</span>
+<a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="s">echo &quot;Total samples: $TOTAL_SAMPLES&quot;</span>
+<a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a><span class="s">EOF</span>
+<a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a>chmod<span class="w"> </span>+x<span class="w"> </span>scripts/qc_summary.sh
+</code></pre></div>
+<p>Test your script to make sure it runs cleanly:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>./scripts/qc_summary.sh
+</code></pre></div>
+<p>You should see <code>Total samples: 4</code>.</p>
+<h3 id="step-2-stage-commit-and-push">Step 2: Stage, Commit, and Push</h3>
+<p>Check <code>git status</code>, stage the new files, commit them, and push to GitHub:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>git<span class="w"> </span>status
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>git<span class="w"> </span>add<span class="w"> </span>data/sample_metadata.csv<span class="w"> </span>scripts/qc_summary.sh
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;Add sample metadata CSV and initial QC summary script&quot;</span>
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>git<span class="w"> </span>push
+</code></pre></div>
+<p>Notice we only had to type <code>git push</code> this time because we used <code>-u</code> earlier!</p>
+<h3 id="step-3-modifying-a-tracked-file-inspecting-git-diff">Step 3: Modifying a Tracked File &amp; Inspecting <code>git diff</code></h3>
+<p>Look closely at <code>data/sample_metadata.csv</code>: sample <code>S4</code> only has <code>9.2</code> million reads, which is below a typical 20M read threshold for bulk RNA-seq. Let's update <code>scripts/qc_summary.sh</code> to flag low-depth samples:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>cat<span class="w"> </span><span class="s">&lt;&lt; &#39;EOF&#39; &gt; scripts/qc_summary.sh</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="s">#!/usr/bin/env bash</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="s"># Summarize sample count and flag low-depth samples (&lt; 20M reads)</span>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="s">METADATA=&quot;data/sample_metadata.csv&quot;</span>
+<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="s">MIN_READS=20</span>
+<a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="s">TOTAL_SAMPLES=$(tail -n +2 &quot;$METADATA&quot; | wc -l)</span>
+<a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>
+<a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a><span class="s">echo &quot;=== RNA-seq Sample QC Summary ===&quot;</span>
+<a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a><span class="s">echo &quot;Total samples: $TOTAL_SAMPLES&quot;</span>
+<a id="__codelineno-16-11" name="__codelineno-16-11" href="#__codelineno-16-11"></a><span class="s">echo &quot;Flagged samples (&lt; ${MIN_READS}M reads):&quot;</span>
+<a id="__codelineno-16-12" name="__codelineno-16-12" href="#__codelineno-16-12"></a><span class="s">awk -F&#39;,&#39; -v min=&quot;$MIN_READS&quot; &#39;NR&gt;1 &amp;&amp; $4 &lt; min {print &quot;  - &quot; $1 &quot; (&quot; $2 &quot;, &quot; $4 &quot;M reads)&quot;}&#39; &quot;$METADATA&quot;</span>
+<a id="__codelineno-16-13" name="__codelineno-16-13" href="#__codelineno-16-13"></a><span class="s">EOF</span>
+</code></pre></div>
+<p>Test the updated script:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>./scripts/qc_summary.sh
+</code></pre></div>
+<p>It should now flag <code>S4 (treated, 9.2M reads)</code>!</p>
+<p>Before staging the change, inspect the exact line-by-line differences using <strong><code>git diff</code></strong>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>git<span class="w"> </span>diff
+</code></pre></div>
+<p>Git displays removed lines in red with a <code>-</code> prefix and added lines in green with a <code>+</code> prefix:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="gd">-# Summarize sample count and total reads from sample_metadata.csv</span>
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="gi">+# Summarize sample count and flag low-depth samples (&lt; 20M reads)</span>
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>
+<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="w"> </span>METADATA=&quot;data/sample_metadata.csv&quot;
+<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="gi">+MIN_READS=20</span>
+<a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a><span class="w"> </span>TOTAL_SAMPLES=$(tail -n +2 &quot;$METADATA&quot; | wc -l)
+<a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a>
+<a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a><span class="w"> </span>echo &quot;=== RNA-seq Sample QC Summary ===&quot;
+<a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a><span class="w"> </span>echo &quot;Total samples: $TOTAL_SAMPLES&quot;
+<a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a><span class="gi">+echo &quot;Flagged samples (&lt; ${MIN_READS}M reads):&quot;</span>
+<a id="__codelineno-19-11" name="__codelineno-19-11" href="#__codelineno-19-11"></a><span class="gi">+awk -F&#39;,&#39; -v min=&quot;$MIN_READS&quot; &#39;NR&gt;1 &amp;&amp; $4 &lt; min {print &quot;  - &quot; $1 &quot; (&quot; $2 &quot;, &quot; $4 &quot;M reads)&quot;}&#39; &quot;$METADATA&quot;</span>
+</code></pre></div>
+<details class="tip">
+<summary>Try committing and pushing this change yourself!</summary>
+<p>Stage <code>scripts/qc_summary.sh</code>, commit it with a clear message, and push it to GitHub.</p>
+<p><strong>Solution:</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>git<span class="w"> </span>add<span class="w"> </span>scripts/qc_summary.sh
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;Flag samples below 20M read depth in QC summary script&quot;</span>
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>git<span class="w"> </span>push
+</code></pre></div></p>
+</details>
+<div class="admonition info">
+<p class="admonition-title">Viewing Staged Diffs</p>
+<p>Once you run <code>git add</code>, <code>git diff</code> will appear empty because it compares your working directory to the staging area. To review changes you have already staged before committing, run <code>git diff --staged</code>.</p>
+</div>
+<hr />
+<h2 id="6-pulling-changes-from-github-git-pull">6. Pulling Changes from GitHub (<code>git pull</code>)</h2>
+<p>In real research, changes don't only flow <em>up</em> to GitHub. You might edit a script on the university HPC cluster, accept a collaborator's fix, or update documentation directly on GitHub, and then need to bring those changes down to your laptop.</p>
+<p>Let's simulate a remote edit right now!</p>
+<ol>
+<li>Open your <code>rnaseq_qc_project</code> repository on <a href="https://github.com/">github.com</a>.</li>
+<li>Click on <strong><code>README.md</code></strong>, then click the <strong>pencil icon (Edit this file)</strong> in the top right.</li>
+<li>Add a new section at the bottom of the file:
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="gu">## Usage</span>
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>Run <span class="sb">`./scripts/qc_summary.sh`</span> from the repository root to inspect sample counts and low-depth flags.
+</code></pre></div></li>
+<li>Click <strong>Commit changes...</strong>, add the commit message <code>Document QC script usage in README</code>, and click <strong>Commit changes</strong>.</li>
+</ol>
+<p>Now your GitHub repository is <strong>one commit ahead</strong> of your local computer. Back in your terminal, pull the remote update down:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>git<span class="w"> </span>pull
+</code></pre></div>
+<p>You will see Git fetch the new commit and fast-forward your local <code>README.md</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>Updating 1a2b3c4..5d6e7f8
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>Fast-forward
+<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a> README.md | 3 +++
+<a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a> 1 file changed, 3 insertions(+)
+</code></pre></div>
+<p>Verify that your local file now has the Usage section:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>cat<span class="w"> </span>README.md
+</code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Best Practice: Always <code>git pull</code> Before You Start Working</p>
+<p>Whenever you switch machines (for example, moving from your laptop to the HPC cluster) or collaborate with lab mates, run <code>git pull</code> <em>before</em> editing files. This keeps your local copy synchronized and prevents unnecessary merge conflicts.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Crucial Security Check</p>
+<p>Never commit raw patient data (PHI/HIPAA), private SSH keys, database passwords, or API tokens into a Git repository. Even if you delete them in a later commit, they remain in Git's history! Always keep sensitive data outside your repository or listed in <code>.gitignore</code>.</p>
+</div>
+<blockquote>
+<p><strong>Summary:</strong> Your core Git loop is <code>git status</code> → edit → <code>git diff</code> → <code>git add</code> → <code>git commit</code> → <code>git push</code>, with <code>git pull</code> to bring in remote updates. Next, let's learn how to experiment safely with branches and inspect our full commit history in <a href="../branches-and-history/">Branches &amp; Commit History</a>.</p>
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../init-and-clone/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Initializing &amp; Cloning Repositories">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Initializing & Cloning Repositories
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../branches-and-history/" class="md-footer__link md-footer__link--next" aria-label="Next: Branches &amp; Commit History">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Branches & Commit History
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 University of Nevada, Reno
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.copy", "content.code.annotate", "navigation.top", "navigation.footer"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

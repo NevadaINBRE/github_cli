@@ -1,0 +1,1178 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://nevadainbre.github.io/github_cli/2026-12/cheat-sheet/">
+      
+      
+        <link rel="prev" href="../branches-and-history/">
+      
+      
+        <link rel="next" href="../wrapup/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../images/university-logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.4">
+    
+    
+      
+        <title>Git Reference & Glossary - Nevada Bioinformatics Center - Git & GitHub Workshop</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/custom.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#git-reference-glossary" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Nevada Bioinformatics Center - Git &amp; GitHub Workshop" class="md-header__button md-logo" aria-label="Nevada Bioinformatics Center - Git & GitHub Workshop" data-md-component="logo">
+      
+  <img src="../images/university-logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Nevada Bioinformatics Center - Git & GitHub Workshop
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Git Reference & Glossary
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/NevadaINBRE/github_cli" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    NevadaINBRE/github_cli
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Nevada Bioinformatics Center - Git &amp; GitHub Workshop" class="md-nav__button md-logo" aria-label="Nevada Bioinformatics Center - Git & GitHub Workshop" data-md-component="logo">
+      
+  <img src="../images/university-logo.svg" alt="logo">
+
+    </a>
+    Nevada Bioinformatics Center - Git & GitHub Workshop
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/NevadaINBRE/github_cli" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    NevadaINBRE/github_cli
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Welcome
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../prerequisites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prerequisites
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vim-primer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vim Quick Primer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../config-and-ssh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git Configuration & SSH Keys
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../init-and-clone/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Initializing & Cloning Repositories
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tracking-changes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tracking Changes & Syncing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../branches-and-history/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Branches & Commit History
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git Reference & Glossary
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git Reference & Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#essential-command-cheat-sheet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Essential Command Cheat Sheet
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Essential Command Cheat Sheet">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-one-time-setup-ssh-authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. One-Time Setup &amp; SSH Authentication
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-initializing-cloning-remotes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Initializing, Cloning &amp; Remotes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-daily-tracking-syncing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Daily Tracking &amp; Syncing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-branches-history-safe-recovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Branches, History &amp; Safe Recovery
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-vim-essentials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Vim Essentials
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#glossary-of-git-github-terms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Glossary of Git &amp; GitHub Terms
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wrapup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workshop Wrap-up
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#essential-command-cheat-sheet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Essential Command Cheat Sheet
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Essential Command Cheat Sheet">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-one-time-setup-ssh-authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. One-Time Setup &amp; SSH Authentication
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-initializing-cloning-remotes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Initializing, Cloning &amp; Remotes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-daily-tracking-syncing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Daily Tracking &amp; Syncing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-branches-history-safe-recovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Branches, History &amp; Safe Recovery
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-vim-essentials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Vim Essentials
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#glossary-of-git-github-terms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Glossary of Git &amp; GitHub Terms
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="git-reference-glossary">Git Reference &amp; Glossary</h1>
+<p>Keep this page bookmarked as a quick command cheat sheet and glossary while applying Git to your own research projects.</p>
+<hr />
+<h2 id="essential-command-cheat-sheet">Essential Command Cheat Sheet</h2>
+<h3 id="1-one-time-setup-ssh-authentication">1. One-Time Setup &amp; SSH Authentication</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git config --global user.name "Your Name"</code></td>
+<td>Set your commit author name</td>
+</tr>
+<tr>
+<td><code>git config --global user.email "you@unr.edu"</code></td>
+<td>Set your commit author email (match GitHub)</td>
+</tr>
+<tr>
+<td><code>git config --global init.defaultBranch main</code></td>
+<td>Use <code>main</code> as the default branch for new repos</td>
+</tr>
+<tr>
+<td><code>git config --global core.editor "vim"</code></td>
+<td>Set default terminal editor for commit messages</td>
+</tr>
+<tr>
+<td><code>git config --list</code></td>
+<td>View all active Git configuration settings</td>
+</tr>
+<tr>
+<td><code>ssh-keygen -t ed25519 -C "you@unr.edu"</code></td>
+<td>Generate a new Ed25519 SSH key pair</td>
+</tr>
+<tr>
+<td><code>eval "$(ssh-agent -s)" &amp;&amp; ssh-add ~/.ssh/id_ed25519</code></td>
+<td>Start SSH agent and load private key</td>
+</tr>
+<tr>
+<td><code>cat ~/.ssh/id_ed25519.pub</code></td>
+<td>Print your <strong>public</strong> key to paste into GitHub</td>
+</tr>
+<tr>
+<td><code>ssh -T git@github.com</code></td>
+<td>Test SSH authentication with GitHub</td>
+</tr>
+</tbody>
+</table>
+<h3 id="2-initializing-cloning-remotes">2. Initializing, Cloning &amp; Remotes</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git init</code></td>
+<td>Initialize a new Git repository in the current folder</td>
+</tr>
+<tr>
+<td><code>git clone git@github.com:user/repo.git</code></td>
+<td>Clone a repository over SSH (for pushing changes)</td>
+</tr>
+<tr>
+<td><code>git clone https://github.com/org/repo.git</code></td>
+<td>Clone a public repository over HTTPS (read-only)</td>
+</tr>
+<tr>
+<td><code>git remote add origin &lt;SSH-URL&gt;</code></td>
+<td>Link a local repository to a GitHub remote</td>
+</tr>
+<tr>
+<td><code>git remote -v</code></td>
+<td>Display configured remote URLs</td>
+</tr>
+</tbody>
+</table>
+<h3 id="3-daily-tracking-syncing">3. Daily Tracking &amp; Syncing</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git status</code></td>
+<td>Show current branch, modified files, and staged changes</td>
+</tr>
+<tr>
+<td><code>git diff</code></td>
+<td>Show unstaged line-by-line changes in tracked files</td>
+</tr>
+<tr>
+<td><code>git diff --staged</code></td>
+<td>Show line-by-line changes already added to the staging area</td>
+</tr>
+<tr>
+<td><code>git add &lt;file&gt;</code></td>
+<td>Stage a specific file for the next commit</td>
+</tr>
+<tr>
+<td><code>git add .</code></td>
+<td>Stage all modified and new (non-ignored) files in the directory</td>
+</tr>
+<tr>
+<td><code>git commit -m "Clear message"</code></td>
+<td>Record staged changes as a permanent local snapshot</td>
+</tr>
+<tr>
+<td><code>git push -u origin main</code></td>
+<td>Push a new branch for the first time and link upstream tracking</td>
+</tr>
+<tr>
+<td><code>git push</code></td>
+<td>Upload new local commits to GitHub</td>
+</tr>
+<tr>
+<td><code>git pull</code></td>
+<td>Fetch and merge new commits from GitHub into your local branch</td>
+</tr>
+</tbody>
+</table>
+<h3 id="4-branches-history-safe-recovery">4. Branches, History &amp; Safe Recovery</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git log --oneline</code></td>
+<td>Compact one-line commit history</td>
+</tr>
+<tr>
+<td><code>git log --oneline --graph --decorate --all</code></td>
+<td>Visual branch and commit graph</td>
+</tr>
+<tr>
+<td><code>git show &lt;hash&gt;</code></td>
+<td>Inspect the metadata and diff of a specific commit</td>
+</tr>
+<tr>
+<td><code>git branch</code></td>
+<td>List local branches (<code>*</code> marks active branch)</td>
+</tr>
+<tr>
+<td><code>git switch -c &lt;branch&gt;</code></td>
+<td>Create a new branch and switch to it (<code>git checkout -b &lt;branch&gt;</code>)</td>
+</tr>
+<tr>
+<td><code>git switch &lt;branch&gt;</code></td>
+<td>Switch to an existing branch (<code>git checkout &lt;branch&gt;</code>)</td>
+</tr>
+<tr>
+<td><code>git merge &lt;branch&gt;</code></td>
+<td>Merge <code>&lt;branch&gt;</code> into your currently active branch</td>
+</tr>
+<tr>
+<td><code>git branch -d &lt;branch&gt;</code></td>
+<td>Safely delete a branch after it has been merged</td>
+</tr>
+<tr>
+<td><code>git restore &lt;file&gt;</code></td>
+<td>Discard unstaged edits in <code>&lt;file&gt;</code></td>
+</tr>
+<tr>
+<td><code>git restore --staged &lt;file&gt;</code></td>
+<td>Unstage <code>&lt;file&gt;</code> while keeping your edits on disk</td>
+</tr>
+<tr>
+<td><code>git revert &lt;hash&gt;</code></td>
+<td>Create a new commit that safely reverses an earlier commit</td>
+</tr>
+</tbody>
+</table>
+<h3 id="5-vim-essentials">5. Vim Essentials</h3>
+<table>
+<thead>
+<tr>
+<th>Command / Key</th>
+<th>Mode</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>i</code> / <code>o</code></td>
+<td>Normal → Insert</td>
+<td>Insert text at cursor / open new line below</td>
+</tr>
+<tr>
+<td><code>Ctrl + n</code> / <code>Ctrl + p</code></td>
+<td>Insert</td>
+<td>Autocomplete word or variable name from file</td>
+</tr>
+<tr>
+<td><code>Esc</code></td>
+<td>Any → Normal</td>
+<td>Return to Normal Mode</td>
+</tr>
+<tr>
+<td><code>dd</code> / <code>x</code></td>
+<td>Normal</td>
+<td>Delete (cut) entire line / delete single character</td>
+</tr>
+<tr>
+<td><code>yy</code> / <code>p</code> / <code>P</code></td>
+<td>Normal</td>
+<td>Copy (yank) line / paste below / paste above</td>
+</tr>
+<tr>
+<td><code>u</code> / <code>Ctrl + r</code></td>
+<td>Normal</td>
+<td>Undo / Redo last edit</td>
+</tr>
+<tr>
+<td><code>Ctrl + v</code> → <code>j</code> → <code>I</code> → <code>#</code> → <code>Esc</code></td>
+<td>Visual Block</td>
+<td>Comment out a block of lines</td>
+</tr>
+<tr>
+<td><code>:wq</code></td>
+<td>Command-Line</td>
+<td>Save and quit</td>
+</tr>
+<tr>
+<td><code>:q!</code></td>
+<td>Command-Line</td>
+<td>Quit immediately without saving</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="glossary-of-git-github-terms">Glossary of Git &amp; GitHub Terms</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Repository (Repo)</strong></td>
+<td>A project directory tracked by Git, containing your project files and the hidden <code>.git/</code> history folder</td>
+</tr>
+<tr>
+<td><strong>Working Directory</strong></td>
+<td>The live files currently checked out on your hard drive that you view and edit</td>
+</tr>
+<tr>
+<td><strong>Staging Area (Index)</strong></td>
+<td>Intermediate holding area where you select specific changes via <code>git add</code> before committing</td>
+</tr>
+<tr>
+<td><strong>Commit</strong></td>
+<td>A permanent, timestamped snapshot of staged changes, identified by a unique SHA hash</td>
+</tr>
+<tr>
+<td><strong>Commit Hash (SHA)</strong></td>
+<td>Unique cryptographic ID (e.g., <code>a1b2c3d</code>) referencing a specific commit in history</td>
+</tr>
+<tr>
+<td><strong>HEAD</strong></td>
+<td>Pointer showing which branch and commit are currently active in your working directory</td>
+</tr>
+<tr>
+<td><strong>Branch</strong></td>
+<td>An independent line of development allowing you to test changes without affecting <code>main</code></td>
+</tr>
+<tr>
+<td><strong>Main</strong></td>
+<td>The default primary branch representing the stable version of a research project</td>
+</tr>
+<tr>
+<td><strong>Merge</strong></td>
+<td>Combining commits from one branch into another</td>
+</tr>
+<tr>
+<td><strong>Merge Conflict</strong></td>
+<td>Occurs when two branches modify the same lines of a file differently and require manual resolution</td>
+</tr>
+<tr>
+<td><strong>Remote (<code>origin</code>)</strong></td>
+<td>A copy of your repository hosted on another server (typically GitHub); <code>origin</code> is the default nickname</td>
+</tr>
+<tr>
+<td><strong>Clone</strong></td>
+<td>Downloading a full copy of a remote repository, including all files and commit history, to your computer</td>
+</tr>
+<tr>
+<td><strong>Push / Pull</strong></td>
+<td>Uploading local commits to a remote (<code>push</code>) or downloading and merging remote commits locally (<code>pull</code>)</td>
+</tr>
+<tr>
+<td><strong><code>.gitignore</code></strong></td>
+<td>Text file listing filename patterns (like <code>*.fastq.gz</code> or <code>results/</code>) that Git should never track</td>
+</tr>
+<tr>
+<td><strong>SSH Key Pair</strong></td>
+<td>A mathematically linked private key (kept secret on your machine) and public key (<code>.pub</code>, uploaded to GitHub) used for passwordless authentication</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../branches-and-history/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Branches &amp; Commit History">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Branches & Commit History
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../wrapup/" class="md-footer__link md-footer__link--next" aria-label="Next: Workshop Wrap-up">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Workshop Wrap-up
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 University of Nevada, Reno
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.copy", "content.code.annotate", "navigation.top", "navigation.footer"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

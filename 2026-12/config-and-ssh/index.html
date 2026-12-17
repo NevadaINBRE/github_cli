@@ -1,0 +1,1067 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://nevadainbre.github.io/github_cli/2026-12/config-and-ssh/">
+      
+      
+        <link rel="prev" href="../vim-primer/">
+      
+      
+        <link rel="next" href="../init-and-clone/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../images/university-logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.4">
+    
+    
+      
+        <title>Git Configuration & SSH Keys - Nevada Bioinformatics Center - Git & GitHub Workshop</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/custom.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#git-configuration-ssh-keys" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Nevada Bioinformatics Center - Git &amp; GitHub Workshop" class="md-header__button md-logo" aria-label="Nevada Bioinformatics Center - Git & GitHub Workshop" data-md-component="logo">
+      
+  <img src="../images/university-logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Nevada Bioinformatics Center - Git & GitHub Workshop
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Git Configuration & SSH Keys
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/NevadaINBRE/github_cli" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    NevadaINBRE/github_cli
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Nevada Bioinformatics Center - Git &amp; GitHub Workshop" class="md-nav__button md-logo" aria-label="Nevada Bioinformatics Center - Git & GitHub Workshop" data-md-component="logo">
+      
+  <img src="../images/university-logo.svg" alt="logo">
+
+    </a>
+    Nevada Bioinformatics Center - Git & GitHub Workshop
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/NevadaINBRE/github_cli" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    NevadaINBRE/github_cli
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Welcome
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../prerequisites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prerequisites
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vim-primer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vim Quick Primer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git Configuration & SSH Keys
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git Configuration & SSH Keys
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-configuring-your-local-git-identity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Configuring Your Local Git Identity
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Configuring Your Local Git Identity">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#verify-your-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verify Your Configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-why-use-ssh-keys-with-github" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Why Use SSH Keys with GitHub?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Why Use SSH Keys with GitHub?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-ssh-keys-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How SSH Keys Work
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-generating-an-ssh-key-pair" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Generating an SSH Key Pair
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-adding-your-key-to-the-ssh-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Adding Your Key to the SSH Agent
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-adding-your-public-key-to-github" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Adding Your Public Key to GitHub
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-testing-your-github-connection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Testing Your GitHub Connection
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../init-and-clone/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Initializing & Cloning Repositories
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tracking-changes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tracking Changes & Syncing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../branches-and-history/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Branches & Commit History
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cheat-sheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git Reference & Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wrapup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workshop Wrap-up
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-configuring-your-local-git-identity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Configuring Your Local Git Identity
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Configuring Your Local Git Identity">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#verify-your-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verify Your Configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-why-use-ssh-keys-with-github" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Why Use SSH Keys with GitHub?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Why Use SSH Keys with GitHub?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-ssh-keys-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How SSH Keys Work
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-generating-an-ssh-key-pair" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Generating an SSH Key Pair
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-adding-your-key-to-the-ssh-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Adding Your Key to the SSH Agent
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-adding-your-public-key-to-github" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Adding Your Public Key to GitHub
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-testing-your-github-connection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Testing Your GitHub Connection
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="git-configuration-ssh-keys">Git Configuration &amp; SSH Keys</h1>
+<p>Before you record your first snapshot of code or connect to GitHub, you need to tell Git <strong>who you are</strong> and establish a <strong>secure, passwordless connection</strong> between your computer and your GitHub account.</p>
+<p>You only need to do this setup <strong>once per machine</strong> (for example, once on your laptop and once on the university HPC cluster).</p>
+<h2 id="1-configuring-your-local-git-identity">1. Configuring Your Local Git Identity</h2>
+<p>Every time you save a change (a <strong>commit</strong>) in Git, Git permanently stamps your name and email address onto that record, just like signing and dating an entry in a physical lab notebook.</p>
+<p>Run the following commands in your terminal, replacing the placeholder name and email with your own:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>user.name<span class="w"> </span><span class="s2">&quot;Your Full Name&quot;</span><span class="w"> </span><span class="c1"># (1)!</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>user.email<span class="w"> </span><span class="s2">&quot;your.email@unr.edu&quot;</span><span class="w"> </span><span class="c1"># (2)!</span>
+</code></pre></div>
+<ol>
+<li>Use the name you want associated with your research commits (e.g., <code>"Jane Doe"</code>).</li>
+<li><strong>Important:</strong> Use the exact email address linked to your GitHub account so GitHub automatically credits commits to your profile. (If you prefer to keep your email private, GitHub provides a <code>noreply</code> address under <strong>Settings → Emails</strong>.)</li>
+</ol>
+<p>Next, let's set two helpful defaults so Git behaves cleanly and predictably:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>init.defaultBranch<span class="w"> </span>main<span class="w"> </span><span class="c1"># (1)!</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>core.editor<span class="w"> </span><span class="s2">&quot;vim&quot;</span><span class="w"> </span><span class="c1"># (2)!</span>
+</code></pre></div>
+<ol>
+<li>Sets the default starting branch name for new repositories to <code>main</code>, matching GitHub's modern convention.</li>
+<li>Tells Git to open <code>vim</code> whenever it needs you to write a multi-line commit or merge message, which is the same editor you just practiced in the <a href="../vim-primer/">Vim Quick Primer</a> and the standard editor available on HPC clusters.</li>
+</ol>
+<h3 id="verify-your-configuration">Verify Your Configuration</h3>
+<p>Check your settings at any time with:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>git<span class="w"> </span>config<span class="w"> </span>--list
+</code></pre></div>
+<p>You should see output similar to:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>user.name=Jane Doe
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>user.email=jdoe@unr.edu
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>init.defaultbranch=main
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>core.editor=vim
+</code></pre></div>
+<div class="admonition info">
+<p class="admonition-title">Where Are These Settings Stored?</p>
+<p>The <code>--global</code> flag saves these settings to a plain text file in your home directory called <code>~/.gitconfig</code>. You can inspect it anytime with <code>cat ~/.gitconfig</code>. They apply to every Git repository on your machine unless overridden inside a specific project.</p>
+</div>
+<hr />
+<h2 id="2-why-use-ssh-keys-with-github">2. Why Use SSH Keys with GitHub?</h2>
+<p>GitHub no longer accepts your account password when pushing or pulling code from the command line. Instead, you authenticate using either a <strong>Personal Access Token (over HTTPS)</strong> or an <strong>SSH Key (over SSH)</strong>.</p>
+<p>For researchers, <strong>SSH keys</strong> are the gold standard:</p>
+<ul>
+<li><strong>Set it once, use it everywhere:</strong> No expiring tokens to copy-paste every few months.</li>
+<li><strong>HPC-ready:</strong> SSH keys work seamlessly on headless Linux servers and university HPC clusters.</li>
+<li><strong>Cryptographically secure:</strong> Much stronger than a typed password.</li>
+</ul>
+<h3 id="how-ssh-keys-work">How SSH Keys Work</h3>
+<p>SSH uses <strong>asymmetric cryptography</strong>, which relies on a mathematically linked pair of files generated on your computer:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>  Your Computer (~/.ssh/)                     GitHub Account
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>  ┌──────────────────────────────┐            ┌──────────────────────────────┐
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>  │  id_ed25519      (PRIVATE)   │            │                              │
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>  │  🔒 NEVER share this file!   │            │                              │
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>  │                              │   verify   │                              │
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>  │  id_ed25519.pub  (PUBLIC)  ──┼──upload───▶│  id_ed25519.pub  (PUBLIC)    │
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>  │  🔑 Safe to upload to GitHub │            │  Matches only your private   │
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>  └──────────────────────────────┘            └──────────────────────────────┘
+</code></pre></div>
+<ul>
+<li><strong>Public key (<code>id_ed25519.pub</code>)</strong>: Like an open padlock. You copy its contents onto GitHub (or an HPC cluster). Anyone can see it safely.</li>
+<li><strong>Private key (<code>id_ed25519</code>)</strong>: The only physical key that unlocks that padlock. It stays strictly on your machine.</li>
+</ul>
+<div class="admonition danger">
+<p class="admonition-title">Never Share Your Private Key!</p>
+<p>Never email, upload, screenshot, or commit your private key (<code>~/.ssh/id_ed25519</code>) to any repository. Only ever copy the file ending in <strong><code>.pub</code></strong>.</p>
+</div>
+<hr />
+<h2 id="3-generating-an-ssh-key-pair">3. Generating an SSH Key Pair</h2>
+<p>First, check if you already have an SSH key on this machine:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>ls<span class="w"> </span>-la<span class="w"> </span>~/.ssh
+</code></pre></div>
+<p>If you see <code>id_ed25519</code> and <code>id_ed25519.pub</code>, you already have an Ed25519 key pair (you can reuse it and skip straight to Step 4). If the directory does not exist or you don't see an <code>id_ed25519</code> key, generate a new one:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>ssh-keygen<span class="w"> </span>-t<span class="w"> </span>ed25519<span class="w"> </span>-C<span class="w"> </span><span class="s2">&quot;your.email@unr.edu&quot;</span><span class="w"> </span><span class="c1"># (1)!</span>
+</code></pre></div>
+<ol>
+<li><code>-t ed25519</code> selects the modern, fast, and highly secure Ed25519 algorithm. <code>-C</code> attaches a human-readable label (usually your email or machine name) to the end of the public key so you can identify it later.</li>
+</ol>
+<p>The tool will ask you two interactive prompts:</p>
+<ol>
+<li>
+<p><strong>File location:</strong>
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>Enter file in which to save the key (/home/username/.ssh/id_ed25519):
+</code></pre></div>
+   Press <strong>Enter</strong> to accept the default location.</p>
+</li>
+<li>
+<p><strong>Passphrase:</strong>
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>Enter passphrase (empty for no passphrase):
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>Enter same passphrase again:
+</code></pre></div>
+   Entering a passphrase adds an extra layer of security (just in case someone gains access to your laptop). Note that nothing will appear on screen while you type. If you prefer passwordless convenience on a personal, disk-encrypted laptop, you may press <strong>Enter</strong> twice to leave it empty.</p>
+</li>
+</ol>
+<p>When finished, you will see a randomart fingerprint confirming both files were created inside <code>~/.ssh/</code>.</p>
+<hr />
+<h2 id="4-adding-your-key-to-the-ssh-agent">4. Adding Your Key to the SSH Agent</h2>
+<p>The <strong>SSH agent</strong> runs in the background and holds your unlocked private key in memory so you don't have to re-type your passphrase on every <code>git push</code> or <code>git pull</code>.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Windows (WSL) / Linux</label><label for="__tabbed_1_2">macOS</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>Start the SSH agent in your terminal and register your private key:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="nb">eval</span><span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span>ssh-agent<span class="w"> </span>-s<span class="k">)</span><span class="s2">&quot;</span><span class="w"> </span><span class="c1"># (1)!</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>ssh-add<span class="w"> </span>~/.ssh/id_ed25519<span class="w"> </span><span class="c1"># (2)!</span>
+</code></pre></div>
+<ol>
+<li>Launches the background <code>ssh-agent</code> process and prints its process ID (e.g., <code>Agent pid 1234</code>).</li>
+<li>Loads your private key into the agent (enter your passphrase if you set one).</li>
+</ol>
+</div>
+<div class="tabbed-block">
+<p>Start the SSH agent and add your key to the macOS Keychain so it persists across reboots:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nb">eval</span><span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span>ssh-agent<span class="w"> </span>-s<span class="k">)</span><span class="s2">&quot;</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>ssh-add<span class="w"> </span>--apple-use-keychain<span class="w"> </span>~/.ssh/id_ed25519
+</code></pre></div>
+<p><em>(Optional)</em> To automatically reload your key from the macOS Keychain whenever you open a new terminal, add these lines to <code>~/.ssh/config</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>Host github.com
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>  AddKeysToAgent yes
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>  UseKeychain yes
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>  IdentityFile ~/.ssh/id_ed25519
+</code></pre></div>
+</div>
+</div>
+</div>
+<hr />
+<h2 id="5-adding-your-public-key-to-github">5. Adding Your Public Key to GitHub</h2>
+<p>Now we need to print the contents of your <strong>public</strong> key (the <code>.pub</code> file!) and paste it into your GitHub account.</p>
+<p>Display your public key in the terminal:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>cat<span class="w"> </span>~/.ssh/id_ed25519.pub
+</code></pre></div>
+<p>You will see a single line starting with <code>ssh-ed25519</code> and ending with your email address, similar to:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIExampleKeyDataHere... your.email@unr.edu
+</code></pre></div>
+<p>Select and copy the <strong>entire</strong> line (from <code>ssh-ed25519</code> all the way through your email address).</p>
+<p>Now register it on GitHub:</p>
+<ol>
+<li>Open <a href="https://github.com/">github.com</a> in your web browser and make sure you are signed in.</li>
+<li>Click your <strong>profile photo</strong> in the top-right corner and select <strong>Settings</strong>.</li>
+<li>In the left sidebar, click <strong>SSH and GPG keys</strong>.</li>
+<li>Click the green <strong>New SSH key</strong> button.</li>
+<li>Give the key a descriptive <strong>Title</strong> identifying the computer (for example, <code>UNR Lab Laptop</code> or <code>MacBook Pro WSL</code>).</li>
+<li>Keep <strong>Key type</strong> set to <code>Authentication Key</code>.</li>
+<li>Paste your copied <code>ssh-ed25519 ...</code> line into the <strong>Key</strong> text box.</li>
+<li>Click <strong>Add SSH key</strong> (GitHub may ask you to confirm your password or 2FA code).</li>
+</ol>
+<hr />
+<h2 id="6-testing-your-github-connection">6. Testing Your GitHub Connection</h2>
+<p>Return to your terminal and test the SSH handshake with GitHub:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>ssh<span class="w"> </span>-T<span class="w"> </span>git@github.com
+</code></pre></div>
+<p>The very first time you connect, SSH will ask you to verify GitHub's server fingerprint:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>The authenticity of host &#39;github.com (140.82.112.4)&#39; can&#39;t be established.
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>ED25519 key fingerprint is SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU.
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>Are you sure you want to continue connecting (yes/no/[fingerprint])?
+</code></pre></div>
+<p>Type <strong><code>yes</code></strong> and press <strong>Enter</strong>.</p>
+<p>If everything is configured properly, you will see:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>Hi yourusername! You&#39;ve successfully authenticated, but GitHub does not provide shell access.
+</code></pre></div>
+<p><em>(Don't worry about the "does not provide shell access" message, as that's expected! You don't log into GitHub as a Linux server; Git uses SSH strictly to transfer repository data.)</em></p>
+<details class="tip">
+<summary>Troubleshooting: <code>Permission denied (publickey)</code>?</summary>
+<p>If your connection fails, check these three common culprits:</p>
+<ol>
+<li><strong>Did you copy the <code>.pub</code> file?</strong> Double-check that you pasted <code>id_ed25519.pub</code> (starting with <code>ssh-ed25519</code>) into GitHub, with no extra line breaks.</li>
+<li><strong>Is your key loaded in the agent?</strong> Run <code>ssh-add -l</code> to confirm your key is listed. If not, re-run <code>eval "$(ssh-agent -s)"</code> and <code>ssh-add ~/.ssh/id_ed25519</code>.</li>
+<li><strong>Debug the handshake:</strong> Run <code>ssh -vT git@github.com</code> to see exactly which key file SSH is trying to offer to GitHub.</li>
+</ol>
+</details>
+<blockquote>
+<p><strong>Summary:</strong> Your identity is now saved in <code>~/.gitconfig</code>, and your computer can securely authenticate with GitHub over SSH. Next, let's create our first local repository and learn how to clone existing projects in <a href="../init-and-clone/">Initializing &amp; Cloning Repositories</a>.</p>
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../vim-primer/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Vim Quick Primer">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Vim Quick Primer
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../init-and-clone/" class="md-footer__link md-footer__link--next" aria-label="Next: Initializing &amp; Cloning Repositories">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Initializing & Cloning Repositories
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 University of Nevada, Reno
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.copy", "content.code.annotate", "navigation.top", "navigation.footer"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

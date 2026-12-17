@@ -1,0 +1,1141 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://nevadainbre.github.io/github_cli/2026-12/init-and-clone/">
+      
+      
+        <link rel="prev" href="../config-and-ssh/">
+      
+      
+        <link rel="next" href="../tracking-changes/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../images/university-logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.4">
+    
+    
+      
+        <title>Initializing & Cloning Repositories - Nevada Bioinformatics Center - Git & GitHub Workshop</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/custom.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#initializing-cloning-repositories" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Nevada Bioinformatics Center - Git &amp; GitHub Workshop" class="md-header__button md-logo" aria-label="Nevada Bioinformatics Center - Git & GitHub Workshop" data-md-component="logo">
+      
+  <img src="../images/university-logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Nevada Bioinformatics Center - Git & GitHub Workshop
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Initializing & Cloning Repositories
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/NevadaINBRE/github_cli" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    NevadaINBRE/github_cli
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Nevada Bioinformatics Center - Git &amp; GitHub Workshop" class="md-nav__button md-logo" aria-label="Nevada Bioinformatics Center - Git & GitHub Workshop" data-md-component="logo">
+      
+  <img src="../images/university-logo.svg" alt="logo">
+
+    </a>
+    Nevada Bioinformatics Center - Git & GitHub Workshop
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/NevadaINBRE/github_cli" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    NevadaINBRE/github_cli
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Welcome
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../prerequisites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prerequisites
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vim-primer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vim Quick Primer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../config-and-ssh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git Configuration & SSH Keys
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Initializing & Cloning Repositories
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Initializing & Cloning Repositories
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-initializing-a-local-repository-git-init" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Initializing a Local Repository (git init)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-adding-a-readmemd-and-gitignore" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Adding a README.md and .gitignore
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Adding a README.md and .gitignore">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#create-a-readmemd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create a README.md
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#create-a-gitignore-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create a .gitignore File
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-connecting-your-local-repository-to-github" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Connecting Your Local Repository to GitHub
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Connecting Your Local Repository to GitHub">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#create-an-empty-repository-on-github" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create an Empty Repository on GitHub
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#link-the-remote-repository-git-remote-add" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Link the Remote Repository (git remote add)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-cloning-an-existing-repository-git-clone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Cloning an Existing Repository (git clone)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Cloning an Existing Repository (git clone)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ssh-vs-https-clone-urls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SSH vs. HTTPS Clone URLs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#practice-clone-a-public-workshop-repository" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Practice: Clone a Public Workshop Repository
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tracking-changes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tracking Changes & Syncing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../branches-and-history/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Branches & Commit History
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cheat-sheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git Reference & Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wrapup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workshop Wrap-up
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-initializing-a-local-repository-git-init" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Initializing a Local Repository (git init)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-adding-a-readmemd-and-gitignore" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Adding a README.md and .gitignore
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Adding a README.md and .gitignore">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#create-a-readmemd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create a README.md
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#create-a-gitignore-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create a .gitignore File
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-connecting-your-local-repository-to-github" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Connecting Your Local Repository to GitHub
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Connecting Your Local Repository to GitHub">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#create-an-empty-repository-on-github" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create an Empty Repository on GitHub
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#link-the-remote-repository-git-remote-add" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Link the Remote Repository (git remote add)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-cloning-an-existing-repository-git-clone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Cloning an Existing Repository (git clone)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Cloning an Existing Repository (git clone)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ssh-vs-https-clone-urls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SSH vs. HTTPS Clone URLs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#practice-clone-a-public-workshop-repository" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Practice: Clone a Public Workshop Repository
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="initializing-cloning-repositories">Initializing &amp; Cloning Repositories</h1>
+<p>A Git <strong>repository</strong> (often called a <strong>repo</strong>) is simply a normal project folder on your computer that contains a hidden <code>.git/</code> directory. That hidden <code>.git/</code> folder stores the complete history of every tracked file, commit, and branch in your project.</p>
+<p>In day-to-day research, there are two ways you get a Git repository onto your computer:</p>
+<ol>
+<li><strong>Initialize (<code>git init</code>)</strong> a brand-new repository from an existing local project folder.</li>
+<li><strong>Clone (<code>git clone</code>)</strong> an existing repository that already lives on GitHub (such as a lab pipeline, a published paper's code, or your own project on a new machine like the HPC cluster).</li>
+</ol>
+<p>Let's practice both!</p>
+<hr />
+<h2 id="1-initializing-a-local-repository-git-init">1. Initializing a Local Repository (<code>git init</code>)</h2>
+<p>Imagine you are starting a new RNA-seq quality-control analysis. First, let's create a clean, organized project directory on your machine:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>~/rnaseq_qc_project/scripts<span class="w"> </span>~/rnaseq_qc_project/data<span class="w"> </span>~/rnaseq_qc_project/results
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">cd</span><span class="w"> </span>~/rnaseq_qc_project
+</code></pre></div>
+<p>Right now, this is just an ordinary folder. Turn it into a Git repository with a single command:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>git<span class="w"> </span>init
+</code></pre></div>
+<p>You should see output like:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Initialized empty Git repository in /home/username/rnaseq_qc_project/.git/
+</code></pre></div>
+<p>Verify that Git created the hidden <code>.git/</code> directory by listing all files (including hidden ones):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>ls<span class="w"> </span>-la
+</code></pre></div>
+<p>You will see <code>.git/</code> alongside your <code>data/</code>, <code>results/</code>, and <code>scripts/</code> directories.</p>
+<div class="admonition warning">
+<p class="admonition-title">Where NOT to Run <code>git init</code></p>
+<ul>
+<li><strong>Never</strong> run <code>git init</code> directly inside your home directory (<code>~</code>), Desktop, or Documents folder, because Git would try to track every file on your computer!</li>
+<li><strong>Never</strong> initialize a Git repository inside another Git repository. Always create one dedicated top-level folder per research project.</li>
+</ul>
+</div>
+<hr />
+<h2 id="2-adding-a-readmemd-and-gitignore">2. Adding a <code>README.md</code> and <code>.gitignore</code></h2>
+<p>Every well-documented research repository should start with two foundational files:</p>
+<h3 id="create-a-readmemd">Create a <code>README.md</code></h3>
+<p>A <code>README.md</code> explains what the project does, how it is organized, and how to reproduce the analysis. GitHub automatically displays this file on your repository's front page.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>cat<span class="w"> </span><span class="s">&lt;&lt; &#39;EOF&#39; &gt; README.md</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="s"># RNA-seq QC Summary Project</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="s">Lightweight scripts and sample metadata for checking RNA-seq sample counts and sequencing depth before alignment.</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="s">## Directory Structure</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="s">- `data/` – Small sample metadata sheets (raw FASTQ files are ignored)</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="s">- `scripts/` – Analysis and QC scripts</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="s">- `results/` – Generated output tables and plots (ignored by Git)</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="s">EOF</span>
+</code></pre></div>
+<h3 id="create-a-gitignore-file">Create a <code>.gitignore</code> File</h3>
+<p>Git is designed for <strong>text-based files</strong> like scripts (<code>.R</code>, <code>.py</code>, <code>.sh</code>, <code>.nf</code>), documentation (<code>.md</code>), small configuration files (<code>.yml</code>, <code>.csv</code>), and Dockerfiles. Git is <strong>not</strong> designed for large binary or raw sequencing files, and GitHub blocks individual files larger than 100 MB.</p>
+<p>A <code>.gitignore</code> file tells Git which files and folders to automatically ignore so you never accidentally commit gigabytes of sequencing data or cluttered temporary files.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>cat<span class="w"> </span><span class="s">&lt;&lt; &#39;EOF&#39; &gt; .gitignore</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="s"># Raw and aligned sequencing data</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="s">*.fastq</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="s">*.fastq.gz</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="s">*.fq.gz</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="s">*.bam</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="s">*.sam</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="s">*.vcf.gz</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="s"># Generated outputs</span>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="s">results/</span>
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="s"># OS and editor clutter</span>
+<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="s">.DS_Store</span>
+<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="s">Thumbs.db</span>
+<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a><span class="s">*~</span>
+<a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a>
+<a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a><span class="s"># R and Python temporary files</span>
+<a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a><span class="s">.Rhistory</span>
+<a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a><span class="s">.RData</span>
+<a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a><span class="s">__pycache__/</span>
+<a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a><span class="s">*.pyc</span>
+<a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a><span class="s">EOF</span>
+</code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">What Belongs in Git vs. What Doesn't?</p>
+<table>
+<thead>
+<tr>
+<th>Track in Git</th>
+<th>Ignore in <code>.gitignore</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Analysis scripts (<code>.R</code>, <code>.py</code>, <code>.sh</code>, <code>.nf</code>)</td>
+<td>Raw data (<code>.fastq.gz</code>, <code>.bam</code>, <code>.raw</code>, <code>.tif</code>)</td>
+</tr>
+<tr>
+<td><code>README.md</code>, documentation, lab notes</td>
+<td>Large generated outputs (<code>results/</code>, intermediate files)</td>
+</tr>
+<tr>
+<td>Small metadata tables (<code>sample_metadata.csv</code>)</td>
+<td>Sensitive data (PHI/HIPAA, passwords, API keys)</td>
+</tr>
+<tr>
+<td>Environment recipes (<code>Dockerfile</code>, <code>environment.yml</code>)</td>
+<td>Software binaries, OS clutter (<code>.DS_Store</code>, <code>.RData</code>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr />
+<h2 id="3-connecting-your-local-repository-to-github">3. Connecting Your Local Repository to GitHub</h2>
+<p>Right now, <code>~/rnaseq_qc_project</code> exists only on your local machine. Let's create a matching empty repository on GitHub and connect the two.</p>
+<h3 id="create-an-empty-repository-on-github">Create an Empty Repository on GitHub</h3>
+<ol>
+<li>Log into <a href="https://github.com/">github.com</a> in your web browser.</li>
+<li>Click the <strong><code>+</code></strong> icon in the top-right corner and select <strong>New repository</strong>.</li>
+<li>Set <strong>Repository name</strong> to <code>rnaseq_qc_project</code>.</li>
+<li>Add a short <strong>Description</strong> (e.g., <code>Practice repository for NBC Git workshop</code>).</li>
+<li>Choose <strong>Public</strong> or <strong>Private</strong> (either works for this workshop).</li>
+<li><strong>Important:</strong> Leave <strong>Add a README file</strong>, <strong>Add .gitignore</strong>, and <strong>Choose a license</strong> all <strong>UNCHECKED</strong> (set to None). We already created our own local files!</li>
+<li>Click <strong>Create repository</strong>.</li>
+</ol>
+<h3 id="link-the-remote-repository-git-remote-add">Link the Remote Repository (<code>git remote add</code>)</h3>
+<p>On the Quick Setup page that appears, click the <strong>SSH</strong> button (not HTTPS!) so the URL begins with <code>git@github.com:</code>.</p>
+<p>Back in your terminal (inside <code>~/rnaseq_qc_project</code>), connect your local repo to that GitHub URL.</p>
+<div class="admonition note">
+<p class="admonition-title">Replace <code>yourusername</code>!</p>
+<p>Make sure to replace <code>yourusername</code> in the command below with your actual GitHub username!</p>
+</div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>git<span class="w"> </span>remote<span class="w"> </span>add<span class="w"> </span>origin<span class="w"> </span>git@github.com:yourusername/rnaseq_qc_project.git<span class="w"> </span><span class="c1"># (1)!</span>
+</code></pre></div>
+<ol>
+<li><code>origin</code> is simply the standard nickname Git uses for your primary remote repository on GitHub. You could technically name it anything, but nearly everyone uses <code>origin</code>.</li>
+</ol>
+<p>Verify that the remote is registered properly:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>git<span class="w"> </span>remote<span class="w"> </span>-v
+</code></pre></div>
+<p>You should see both a <code>fetch</code> (download) and <code>push</code> (upload) URL pointing to your SSH repository address:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>origin  git@github.com:yourusername/rnaseq_qc_project.git (fetch)
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>origin  git@github.com:yourusername/rnaseq_qc_project.git (push)
+</code></pre></div>
+<p>We haven't made our first commit or pushed anything yet. We'll do that in the very next section! First, let's see how cloning an existing repository works.</p>
+<hr />
+<h2 id="4-cloning-an-existing-repository-git-clone">4. Cloning an Existing Repository (<code>git clone</code>)</h2>
+<p>When a repository already exists on GitHub (such as a collaborator's pipeline, a published paper's analysis code, or your own repo when you log into the university HPC cluster), you do <strong>not</strong> run <code>git init</code>. Instead, you use <code>git clone</code>.</p>
+<p><code>git clone</code> does three things automatically in a single step:</p>
+<ol>
+<li>Creates a new directory with the repository's name.</li>
+<li>Downloads all project files <strong>and</strong> the complete commit history (<code>.git/</code>).</li>
+<li>Automatically configures the <code>origin</code> remote pointing back to GitHub.</li>
+</ol>
+<h3 id="ssh-vs-https-clone-urls">SSH vs. HTTPS Clone URLs</h3>
+<p>When you click the green <strong><code>&lt;&gt; Code</code></strong> button on any GitHub repository, you will see two main URL options:</p>
+<table>
+<thead>
+<tr>
+<th>Protocol</th>
+<th>Example URL</th>
+<th>When to Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SSH</strong></td>
+<td><code>git@github.com:yourusername/repo.git</code></td>
+<td><strong>Your own repos and lab collaborations</strong> where you will push changes back to GitHub using your SSH key.</td>
+</tr>
+<tr>
+<td><strong>HTTPS</strong></td>
+<td><code>https://github.com/org/repo.git</code></td>
+<td><strong>Public third-party repos</strong> you only want to download and read (no SSH key or GitHub login required).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="practice-clone-a-public-workshop-repository">Practice: Clone a Public Workshop Repository</h3>
+<p>Let's practice cloning a public Nevada Bioinformatics Center repository into a separate practice folder so we don't nest it inside <code>~/rnaseq_qc_project</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>~/git_clone_practice
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="nb">cd</span><span class="w"> </span>~/git_clone_practice
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/NevadaINBRE/docker_tutorial.git
+</code></pre></div>
+<p>Now step into the cloned directory and inspect what <code>git clone</code> set up for you:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nb">cd</span><span class="w"> </span>docker_tutorial
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>ls<span class="w"> </span>-la
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>git<span class="w"> </span>remote<span class="w"> </span>-v
+</code></pre></div>
+<p>Notice that <code>.git/</code> is already present and <code>origin</code> is already configured, with no <code>git init</code> or <code>git remote add</code> required!</p>
+<p>Now return to your own project directory so we are ready for the next lesson:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nb">cd</span><span class="w"> </span>~/rnaseq_qc_project
+</code></pre></div>
+<blockquote>
+<p><strong>Summary:</strong> Use <code>git init</code> + <code>git remote add origin &lt;SSH-URL&gt;</code> when starting a new local project from scratch, and use <code>git clone &lt;URL&gt;</code> when copying an existing project from GitHub. Next, let's learn how to record and sync our changes in <a href="../tracking-changes/">Tracking Changes &amp; Syncing</a>.</p>
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../config-and-ssh/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Git Configuration &amp; SSH Keys">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Git Configuration & SSH Keys
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../tracking-changes/" class="md-footer__link md-footer__link--next" aria-label="Next: Tracking Changes &amp; Syncing">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Tracking Changes & Syncing
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 University of Nevada, Reno
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.copy", "content.code.annotate", "navigation.top", "navigation.footer"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>
