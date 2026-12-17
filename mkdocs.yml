@@ -1,0 +1,49 @@
+site_name: Nevada Bioinformatics Center - Git & GitHub Workshop
+site_url: https://nevadainbre.github.io/github_cli/
+
+repo_name: NevadaINBRE/github_cli
+repo_url: https://github.com/NevadaINBRE/github_cli
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  logo: images/university-logo.svg
+  favicon: images/university-logo.svg
+  palette:
+    primary: custom
+    accent: blue
+  features:
+    - content.code.copy
+    - content.code.annotate
+    - navigation.top
+    - navigation.footer
+
+copyright: Copyright &copy; 2026 University of Nevada, Reno
+
+extra_css:
+  - stylesheets/custom.css
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+
+extra:
+  version:
+    provider: mike
+
+nav:
+  - Welcome: index.md
+  - Prerequisites: prerequisites.md
+  - Software Installation: installation.md
+  - Vim Quick Primer: vim-primer.md
+  - Git Configuration & SSH Keys: config-and-ssh.md
+  - Initializing & Cloning Repositories: init-and-clone.md
+  - Tracking Changes & Syncing: tracking-changes.md
+  - Branches & Commit History: branches-and-history.md
+  - Git Reference & Glossary: cheat-sheet.md
+  - Workshop Wrap-up: wrapup.md
