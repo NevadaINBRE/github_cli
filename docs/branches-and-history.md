@@ -40,6 +40,17 @@ git log --oneline --graph --decorate --all
 git log -n 3 --oneline
 ```
 
+You can also create an alias to make long git log commands easier to use:
+
+```bash
+##save the decorate command as "git adog"
+git config --global alias.adog "log --all --decorate --oneline --graph"
+
+##now test using it
+git adog
+
+```
+
 ### Inspecting a Specific Commit
 
 Want to see the exact lines changed in an earlier commit? Copy the 7-character hash of one of your commits from `git log --oneline` and run:
