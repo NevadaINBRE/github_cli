@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../images/university-logo.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.4">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.3">
     
     
       
@@ -987,93 +987,100 @@
 <a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="c1"># Only the last 3 commits</span>
 <a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>git<span class="w"> </span>log<span class="w"> </span>-n<span class="w"> </span><span class="m">3</span><span class="w"> </span>--oneline
 </code></pre></div>
+<p>You can also create an alias to make long git log commands easier to use:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1">##save the decorate command as &quot;git adog&quot;</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>alias.adog<span class="w"> </span><span class="s2">&quot;log --all --decorate --oneline --graph&quot;</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="c1">##now test using it</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>git<span class="w"> </span>adog
+</code></pre></div>
 <h3 id="inspecting-a-specific-commit">Inspecting a Specific Commit</h3>
 <p>Want to see the exact lines changed in an earlier commit? Copy the 7-character hash of one of your commits from <code>git log --oneline</code> and run:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>git<span class="w"> </span>show<span class="w"> </span>&lt;commit-hash&gt;<span class="w"> </span><span class="c1"># (1)!</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>git<span class="w"> </span>show<span class="w"> </span>&lt;commit-hash&gt;<span class="w"> </span><span class="c1"># (1)!</span>
 </code></pre></div>
 <ol>
 <li>Replace <code>&lt;commit-hash&gt;</code> with an actual short hash from your <code>git log --oneline</code> output (for example, <code>git show 9f3a1c2</code>).</li>
 </ol>
 <p>You can also compare any two commits directly with <code>git diff</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>git<span class="w"> </span>diff<span class="w"> </span>&lt;older-hash&gt;<span class="w"> </span>&lt;newer-hash&gt;
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>git<span class="w"> </span>diff<span class="w"> </span>&lt;older-hash&gt;<span class="w"> </span>&lt;newer-hash&gt;
 </code></pre></div>
 <hr />
 <h2 id="2-why-use-branches">2. Why Use Branches?</h2>
 <p>Suppose your RNA-seq pipeline on <code>main</code> works reliably and generated the figures in your manuscript draft. Now you want to add a new summary metric (or test a Reviewer #2 request), but you aren't sure it won't break existing code.</p>
 <p>Instead of copying the whole folder (<code>rnaseq_qc_project_v2_test</code>), create a <strong>branch</strong>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>                     ┌── commit D ── commit E   (branch: add-depth-stats)
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>                     │
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>  commit A ── commit B ── commit C              (branch: main)
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>                                  ▲
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>                                 HEAD
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>                     ┌── commit D ── commit E   (branch: add-depth-stats)
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>                     │
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>  commit A ── commit B ── commit C              (branch: main)
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>                                  ▲
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>                                 HEAD
 </code></pre></div>
 <p>A branch in Git is lightweight: it takes milliseconds to create and uses virtually zero extra disk space. While you work on <code>add-depth-stats</code>, your <code>main</code> branch remains untouched and reproducible. Once your new code is tested and verified, you <strong>merge</strong> it cleanly back into <code>main</code>.</p>
 <hr />
 <h2 id="3-creating-switching-and-working-on-a-branch">3. Creating, Switching, and Working on a Branch</h2>
 <p>First, list your existing branches:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>git<span class="w"> </span>branch
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>git<span class="w"> </span>branch
 </code></pre></div>
 <p>The asterisk (<code>*</code>) shows your active branch (<code>* main</code>).</p>
 <h3 id="create-and-switch-to-a-new-branch">Create and Switch to a New Branch</h3>
 <p>Create a new branch named <code>add-depth-stats</code> and immediately switch to it:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>add-depth-stats<span class="w"> </span><span class="c1"># (1)!</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>add-depth-stats<span class="w"> </span><span class="c1"># (1)!</span>
 </code></pre></div>
 <ol>
 <li><code>-c</code> stands for <strong>create</strong>. You will also frequently see the older equivalent command <code>git checkout -b add-depth-stats</code> in tutorials and documentation, and both do the exact same thing!</li>
 </ol>
 <p>Confirm you are now on the new branch:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>git<span class="w"> </span>branch
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>git<span class="w"> </span>branch
 </code></pre></div>
 <p>You should see <code>* add-depth-stats</code>.</p>
 <h3 id="make-a-change-on-the-new-branch">Make a Change on the New Branch</h3>
 <p>Let's enhance <code>scripts/qc_summary.sh</code> on this branch so it also calculates the <strong>mean sequencing depth</strong> across all samples:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>cat<span class="w"> </span><span class="s">&lt;&lt; &#39;EOF&#39; &gt; scripts/qc_summary.sh</span>
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="s">#!/usr/bin/env bash</span>
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="s"># Summarize sample count, mean read depth, and low-depth samples (&lt; 20M reads)</span>
-<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>
-<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="s">METADATA=&quot;data/sample_metadata.csv&quot;</span>
-<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="s">MIN_READS=20</span>
-<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="s">TOTAL_SAMPLES=$(tail -n +2 &quot;$METADATA&quot; | wc -l)</span>
-<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="s">MEAN_READS=$(awk -F&#39;,&#39; &#39;NR&gt;1 {sum+=$4; n++} END {printf &quot;%.1f&quot;, sum/n}&#39; &quot;$METADATA&quot;)</span>
-<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>
-<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="s">echo &quot;=== RNA-seq Sample QC Summary ===&quot;</span>
-<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="s">echo &quot;Total samples: $TOTAL_SAMPLES&quot;</span>
-<a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a><span class="s">echo &quot;Mean depth: ${MEAN_READS}M reads&quot;</span>
-<a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a><span class="s">echo &quot;Flagged samples (&lt; ${MIN_READS}M reads):&quot;</span>
-<a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a><span class="s">awk -F&#39;,&#39; -v min=&quot;$MIN_READS&quot; &#39;NR&gt;1 &amp;&amp; $4 &lt; min {print &quot;  - &quot; $1 &quot; (&quot; $2 &quot;, &quot; $4 &quot;M reads)&quot;}&#39; &quot;$METADATA&quot;</span>
-<a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a><span class="s">EOF</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>cat<span class="w"> </span><span class="s">&lt;&lt; &#39;EOF&#39; &gt; scripts/qc_summary.sh</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="s">#!/usr/bin/env bash</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="s"># Summarize sample count, mean read depth, and low-depth samples (&lt; 20M reads)</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="s">METADATA=&quot;data/sample_metadata.csv&quot;</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="s">MIN_READS=20</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="s">TOTAL_SAMPLES=$(tail -n +2 &quot;$METADATA&quot; | wc -l)</span>
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="s">MEAN_READS=$(awk -F&#39;,&#39; &#39;NR&gt;1 {sum+=$4; n++} END {printf &quot;%.1f&quot;, sum/n}&#39; &quot;$METADATA&quot;)</span>
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="s">echo &quot;=== RNA-seq Sample QC Summary ===&quot;</span>
+<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="s">echo &quot;Total samples: $TOTAL_SAMPLES&quot;</span>
+<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a><span class="s">echo &quot;Mean depth: ${MEAN_READS}M reads&quot;</span>
+<a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a><span class="s">echo &quot;Flagged samples (&lt; ${MIN_READS}M reads):&quot;</span>
+<a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a><span class="s">awk -F&#39;,&#39; -v min=&quot;$MIN_READS&quot; &#39;NR&gt;1 &amp;&amp; $4 &lt; min {print &quot;  - &quot; $1 &quot; (&quot; $2 &quot;, &quot; $4 &quot;M reads)&quot;}&#39; &quot;$METADATA&quot;</span>
+<a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a><span class="s">EOF</span>
 </code></pre></div>
 <p>Test the updated script:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>./scripts/qc_summary.sh
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>./scripts/qc_summary.sh
 </code></pre></div>
 <p>It should now print <code>Mean depth: 26.4M reads</code> alongside the flagged sample!</p>
 <p>Stage and commit this work on your <code>add-depth-stats</code> branch:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>git<span class="w"> </span>add<span class="w"> </span>scripts/qc_summary.sh
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;Calculate mean sequencing depth in QC summary script&quot;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>git<span class="w"> </span>add<span class="w"> </span>scripts/qc_summary.sh
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;Calculate mean sequencing depth in QC summary script&quot;</span>
 </code></pre></div>
 <h3 id="watch-your-files-change-between-branches">Watch Your Files Change Between Branches</h3>
 <p>Now switch back to <code>main</code> and inspect <code>scripts/qc_summary.sh</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>git<span class="w"> </span>switch<span class="w"> </span>main
-<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>cat<span class="w"> </span>scripts/qc_summary.sh
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>git<span class="w"> </span>switch<span class="w"> </span>main
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>cat<span class="w"> </span>scripts/qc_summary.sh
 </code></pre></div>
 <p>Look closely: the <code>MEAN_READS</code> calculation has disappeared! Your <code>main</code> branch stayed 100% untouched while your new code lives safely on <code>add-depth-stats</code>.</p>
 <p>Visualize both branches side by side in the commit graph:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> </span>--graph<span class="w"> </span>--decorate<span class="w"> </span>--all
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> </span>--graph<span class="w"> </span>--decorate<span class="w"> </span>--all
 </code></pre></div>
 <hr />
 <h2 id="4-merging-a-branch-cleaning-up">4. Merging a Branch &amp; Cleaning Up</h2>
 <p>We tested <code>add-depth-stats</code> and verified it works. Let's merge it into <code>main</code>!</p>
 <p>Make sure you are on the <strong>receiving</strong> branch (<code>main</code>), then run <code>git merge</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>git<span class="w"> </span>switch<span class="w"> </span>main
-<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>git<span class="w"> </span>merge<span class="w"> </span>add-depth-stats
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>git<span class="w"> </span>switch<span class="w"> </span>main
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>git<span class="w"> </span>merge<span class="w"> </span>add-depth-stats
 </code></pre></div>
 <p>Because <code>main</code> had no new commits since we branched off, Git performs a clean <strong>Fast-forward</strong> merge, moving <code>main</code> forward to include our new commit.</p>
 <p>Verify that <code>main</code> now has the mean depth calculation, then push <code>main</code> to GitHub:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>./scripts/qc_summary.sh
-<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>git<span class="w"> </span>push
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>./scripts/qc_summary.sh
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>git<span class="w"> </span>push
 </code></pre></div>
 <p>Once a feature branch has been merged into <code>main</code>, it is good housekeeping to delete the local branch pointer (all of its commits remain permanently in <code>main</code>'s history):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>git<span class="w"> </span>branch<span class="w"> </span>-d<span class="w"> </span>add-depth-stats<span class="w"> </span><span class="c1"># (1)!</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>git<span class="w"> </span>branch<span class="w"> </span>-d<span class="w"> </span>add-depth-stats<span class="w"> </span><span class="c1"># (1)!</span>
 </code></pre></div>
 <ol>
 <li><code>-d</code> is a safe delete: Git will refuse to delete the branch if it contains unmerged commits, preventing accidental data loss.</li>
@@ -1087,37 +1094,37 @@
 <p>Most of the time, Git merges changes automatically. A <strong>merge conflict</strong> only happens when <strong>two branches edit the exact same line(s) of the same file</strong> in conflicting ways, and Git asks <em>you</em> (the scientist) to decide which version is right.</p>
 <p>Let's deliberately create and resolve a tiny conflict right now so you know exactly what to do when it happens in real life.</p>
 <h3 id="step-1-create-a-branch-that-lowers-the-read-threshold">Step 1: Create a Branch That Lowers the Read Threshold</h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>adjust-threshold
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>adjust-threshold
 </code></pre></div>
 <p>Change <code>MIN_READS=20</code> to <code>MIN_READS=15</code> in <code>scripts/qc_summary.sh</code> and commit it:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>sed<span class="w"> </span>-i.bak<span class="w"> </span><span class="s1">&#39;s/MIN_READS=20/MIN_READS=15/&#39;</span><span class="w"> </span>scripts/qc_summary.sh<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>rm<span class="w"> </span>-f<span class="w"> </span>scripts/qc_summary.sh.bak
-<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>git<span class="w"> </span>add<span class="w"> </span>scripts/qc_summary.sh
-<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;Lower QC minimum read threshold to 15M&quot;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>sed<span class="w"> </span>-i.bak<span class="w"> </span><span class="s1">&#39;s/MIN_READS=20/MIN_READS=15/&#39;</span><span class="w"> </span>scripts/qc_summary.sh<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>rm<span class="w"> </span>-f<span class="w"> </span>scripts/qc_summary.sh.bak
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>git<span class="w"> </span>add<span class="w"> </span>scripts/qc_summary.sh
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;Lower QC minimum read threshold to 15M&quot;</span>
 </code></pre></div>
 <h3 id="step-2-edit-the-exact-same-line-differently-on-main">Step 2: Edit the Exact Same Line Differently on <code>main</code></h3>
 <p>Switch back to <code>main</code>, change <code>MIN_READS=20</code> to <code>MIN_READS=25</code>, and commit it:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>git<span class="w"> </span>switch<span class="w"> </span>main
-<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>sed<span class="w"> </span>-i.bak<span class="w"> </span><span class="s1">&#39;s/MIN_READS=20/MIN_READS=25/&#39;</span><span class="w"> </span>scripts/qc_summary.sh<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>rm<span class="w"> </span>-f<span class="w"> </span>scripts/qc_summary.sh.bak
-<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>git<span class="w"> </span>add<span class="w"> </span>scripts/qc_summary.sh
-<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;Raise QC minimum read threshold to 25M for deep sequencing&quot;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>git<span class="w"> </span>switch<span class="w"> </span>main
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>sed<span class="w"> </span>-i.bak<span class="w"> </span><span class="s1">&#39;s/MIN_READS=20/MIN_READS=25/&#39;</span><span class="w"> </span>scripts/qc_summary.sh<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>rm<span class="w"> </span>-f<span class="w"> </span>scripts/qc_summary.sh.bak
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>git<span class="w"> </span>add<span class="w"> </span>scripts/qc_summary.sh
+<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;Raise QC minimum read threshold to 25M for deep sequencing&quot;</span>
 </code></pre></div>
 <h3 id="step-3-attempt-the-merge">Step 3: Attempt the Merge</h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>git<span class="w"> </span>merge<span class="w"> </span>adjust-threshold
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>git<span class="w"> </span>merge<span class="w"> </span>adjust-threshold
 </code></pre></div>
 <p>Git stops and reports a conflict:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>Auto-merging scripts/qc_summary.sh
-<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>CONFLICT (content): Merge conflict in scripts/qc_summary.sh
-<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>Automatic merge failed; fix conflicts and then commit the result.
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>Auto-merging scripts/qc_summary.sh
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>CONFLICT (content): Merge conflict in scripts/qc_summary.sh
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>Automatic merge failed; fix conflicts and then commit the result.
 </code></pre></div>
 <p>Don't panic! Run <code>git status</code> to see which file needs attention (<code>both modified: scripts/qc_summary.sh</code>), then open <code>scripts/qc_summary.sh</code> in <code>vim</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>vim<span class="w"> </span>scripts/qc_summary.sh
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>vim<span class="w"> </span>scripts/qc_summary.sh
 </code></pre></div>
 <p>Inside the file, Git has inserted clear conflict markers around the disputed line:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="o">&lt;&lt;&lt;&lt;&lt;&lt;</span>&lt;<span class="w"> </span>HEAD
-<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="nv">MIN_READS</span><span class="o">=</span><span class="nv">25</span>
-<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="o">=======</span>
-<a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="nv">MIN_READS</span><span class="o">=</span><span class="m">15</span>
-<a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a>&gt;&gt;&gt;&gt;&gt;&gt;&gt;<span class="w"> </span>adjust-threshold
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="o">&lt;&lt;&lt;&lt;&lt;&lt;</span>&lt;<span class="w"> </span>HEAD
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="nv">MIN_READS</span><span class="o">=</span><span class="nv">25</span>
+<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="o">=======</span>
+<a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a><span class="nv">MIN_READS</span><span class="o">=</span><span class="m">15</span>
+<a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a>&gt;&gt;&gt;&gt;&gt;&gt;&gt;<span class="w"> </span>adjust-threshold
 </code></pre></div>
 <ul>
 <li>Between <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code> and <code>=======</code> is what is currently on <code>main</code>.</li>
@@ -1125,17 +1132,17 @@
 </ul>
 <h3 id="step-4-resolve-stage-and-commit">Step 4: Resolve, Stage, and Commit</h3>
 <p>Suppose after checking with your PI you decide <code>25M</code> is the right threshold. In <code>vim</code> (staying in <strong>Normal Mode</strong>!), navigate to each line you don't want (the three conflict marker lines <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code>, <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>, plus <code>MIN_READS=15</code>) and press <strong><code>dd</code></strong> to delete each one, leaving only:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="nv">MIN_READS</span><span class="o">=</span><span class="m">25</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="nv">MIN_READS</span><span class="o">=</span><span class="m">25</span>
 </code></pre></div>
 <p>Save and exit <code>vim</code> by typing <strong><code>:wq</code></strong> and pressing <strong>Enter</strong>.</p>
 <p>Now mark the conflict as resolved by staging the file and completing the merge commit:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>git<span class="w"> </span>add<span class="w"> </span>scripts/qc_summary.sh
-<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;Resolve merge conflict: keep 25M read depth threshold&quot;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>git<span class="w"> </span>add<span class="w"> </span>scripts/qc_summary.sh
+<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;Resolve merge conflict: keep 25M read depth threshold&quot;</span>
 </code></pre></div>
 <p>Clean up the merged branch and push your updated history to GitHub:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>git<span class="w"> </span>branch<span class="w"> </span>-d<span class="w"> </span>adjust-threshold
-<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>git<span class="w"> </span>push
-<a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a>git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> </span>--graph<span class="w"> </span>--decorate<span class="w"> </span>-n<span class="w"> </span><span class="m">6</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>git<span class="w"> </span>branch<span class="w"> </span>-d<span class="w"> </span>adjust-threshold
+<a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>git<span class="w"> </span>push
+<a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> </span>--graph<span class="w"> </span>--decorate<span class="w"> </span>-n<span class="w"> </span><span class="m">6</span>
 </code></pre></div>
 <p>Look at that clean branching and merging diamond in your <code>git log --graph</code> output. You just resolved a real Git merge conflict!</p>
 <hr />
@@ -1170,10 +1177,10 @@
 <details class="tip">
 <summary>Try <code>git restore</code> on a Throwaway Edit!</summary>
 <p>Append a junk line to <code>README.md</code>, inspect <code>git diff</code>, and undo it cleanly:</p>
-<p><div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;ACCIDENTAL LINE&quot;</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>README.md
-<a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>git<span class="w"> </span>diff
-<a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>git<span class="w"> </span>restore<span class="w"> </span>README.md
-<a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a>git<span class="w"> </span>status
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;ACCIDENTAL LINE&quot;</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>README.md
+<a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>git<span class="w"> </span>diff
+<a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a>git<span class="w"> </span>restore<span class="w"> </span>README.md
+<a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a>git<span class="w"> </span>status
 </code></pre></div>
 Your working tree is immediately back to clean!</p>
 </details>
